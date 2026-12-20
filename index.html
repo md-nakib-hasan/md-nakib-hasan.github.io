@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Md. Nakib Hasan portfolio</title>
+<meta name="claude:search" content="A personal portfolio website for a mechanical design engineer seeking PhD positions, working in robotics, drones and carbon fiber composites. Visitors browse project cards, over a glowing node-mesh background that reacts to the pointer; cards tilt toward the pointer and mark themselves viewed, with a tracker counting projects explored, that open photo galleries of CAD renders and built hardware, then read research interests, experience, certifications, skills, awards and contact links. Dark green-tinted background with frosted, translucent liquid-glass cards, pill buttons and soft glowing color blobs. Also called an engineering portfolio, CV site or résumé website.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#16191c);--panel:light-dark(#d5dbe0,#22272c);--ink:light-dark(#0b0d0f,#eef1f3);
+--mute:light-dark(#4a535b,#a7b0b8);--line:light-dark(#c3cad0,#343b42);--red:light-dark(#15803d,#4ade80);--card:light-dark(#ffffff,#1c2024);--dark:#0b0d0f}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+img{max-width:100%;display:block}
+a{color:inherit}
+h1,h2,h3{font-family:"Inter Tight",Inter,sans-serif;line-height:1.05;margin:0}
+h2{font-size:clamp(30px,4vw,44px);font-weight:700;margin-bottom:28px}
+h3{font-size:19px;font-weight:600}
+.band{padding-block:clamp(40px,6vw,88px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+.panel{background:var(--panel)}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 20px;border-radius:6px;font:600 15px Inter,sans-serif;text-decoration:none;border:2px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer}
+.btn.red{background:#15803d;border-color:#15803d;color:#fff}
+.btn:focus-visible,a:focus-visible,button:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.btn svg{width:18px;height:18px;fill:currentColor}
+
+/* nav */
+nav{position:sticky;top:0;z-index:20;background:var(--dark);color:#fff}
+nav .wrap{display:flex;align-items:center;gap:20px;min-height:60px;padding-inline:max(5vw,16px)}
+nav .wrap{max-width:none}
+nav b{font:700 18px "Inter Tight",sans-serif;white-space:nowrap}
+nav b i{color:#4ade80;font-style:normal}
+nav .scroll{display:flex;gap:4px;margin-left:auto;overflow-x:auto;scrollbar-width:none}
+nav .scroll a{flex:none;text-decoration:none;font-size:14px;font-weight:500;padding:10px 12px;border-radius:4px;color:#c9d0d6}
+nav .scroll a:hover{color:#fff;background:#22272c}
+@media(max-width:640px){nav b{display:none}nav .scroll{margin-left:0}}
+
+/* hero */
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(24px,4vw,56px);align-items:center}
+.hero .tag{font-weight:600;color:var(--red);margin:0 0 14px}
+.hero h1{font-size:clamp(40px,6vw,68px);font-weight:800;letter-spacing:-.5px}
+.hero .role{font:600 clamp(18px,2vw,22px)/1.3 "Inter Tight",sans-serif;margin:14px 0 18px;color:var(--mute)}
+.hero p.sum{max-width:58ch;margin:0 0 26px}
+.cta{display:flex;flex-wrap:wrap;gap:10px}
+.hero figure{margin:0;position:relative}
+.hero figure img{border-radius:10px;aspect-ratio:4/3;object-fit:cover;width:100%}
+.hero figcaption{position:absolute;left:12px;bottom:12px;background:rgba(11,13,15,.82);color:#fff;font-size:13px;padding:6px 10px;border-radius:4px}
+@media(max-width:860px){.hero{grid-template-columns:minmax(0,1fr)}.hero figure{order:-1}}
+
+/* figures */
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;background:var(--dark);color:#fff}
+.stats div{padding:26px max(2vw,16px);border-left:1px solid #2b3137}
+.stats div:first-child{border-left:0}
+.stats strong{display:block;font:800 clamp(32px,4.4vw,52px)/1 "Inter Tight",sans-serif}
+.stats strong em{font-style:normal;color:#4ade80}
+.stats span{display:block;margin-top:8px;font-size:14px;color:#b7c0c8;max-width:26ch}
+@media(max-width:760px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.stats div:nth-child(3){border-left:0}.stats div{border-top:1px solid #2b3137}}
+
+/* projects */
+.intro{max-width:62ch;margin:-12px 0 30px;color:var(--mute)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:18px}
+.card{display:flex;flex-direction:column;text-align:left;padding:0;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--card);color:var(--ink);font:inherit;cursor:pointer;transition:transform .2s,box-shadow .2s}
+.card:hover{box-shadow:0 10px 24px rgba(0,0,0,.14)}
+.card img{width:100%;aspect-ratio:4/3;object-fit:cover;background:#fff}
+.card .t{padding:14px 16px 16px}
+.card small{display:block;color:var(--red);font-weight:600;font-size:13px;margin-bottom:4px}
+.card p{margin:6px 0 0;font-size:14.5px;color:var(--mute);line-height:1.5}
+.card .n{margin-top:10px;font-size:13px;font-weight:600}
+
+/* dialog */
+dialog{width:min(1040px,100vw - 24px);max-height:calc(100dvh - 24px);padding:0;border:0;border-radius:12px;background:var(--bg);color:var(--ink);overflow:auto}
+dialog::backdrop{background:rgba(5,6,8,.8)}
+.dhead{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;padding:20px 22px 12px}
+.dhead small{color:var(--red);font-weight:600}
+.dhead h3{font-size:clamp(22px,3vw,30px);margin-top:4px}
+.x{flex:none;width:44px;height:44px;border-radius:6px;border:1px solid var(--line);background:transparent;color:var(--ink);font-size:24px;cursor:pointer}
+.car{position:relative}
+.slides{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;background:#f1f3f5;scrollbar-width:none}
+.slides img{flex:0 0 100%;width:100%;height:min(60vh,560px);object-fit:contain;scroll-snap-align:center}
+.nav2{position:absolute;top:50%;transform:translateY(-50%);width:44px;height:44px;border-radius:50%;border:0;background:rgba(11,13,15,.75);color:#fff;font-size:22px;cursor:pointer}
+.prev{left:10px}.next{right:10px}
+.thumbs{display:flex;gap:8px;padding:10px 22px 0;overflow-x:auto}
+.thumbs button{flex:none;padding:0;border:2px solid transparent;border-radius:6px;overflow:hidden;cursor:pointer;background:none}
+.thumbs button[aria-current=true]{border-color:var(--red)}
+.thumbs img{width:76px;height:56px;object-fit:cover}
+.dbody{padding:14px 22px 24px}
+.dbody ul{margin:6px 0 0;padding-left:20px}
+.dbody li{margin-bottom:6px}
+.dbody li::marker{color:var(--red)}
+.dbody p{margin:0 0 8px}
+.dh{font:600 15px "Inter Tight",sans-serif;color:var(--red);margin:14px 0 4px}.dh:first-child{margin-top:0}
+
+/* experience */
+.job{display:grid;grid-template-columns:220px minmax(0,1fr);gap:24px;padding:28px 0;border-top:1px solid var(--line)}
+.job:first-of-type{border-top:0;padding-top:0}
+.when{font-weight:600}
+.when span{display:block;color:var(--mute);font-weight:400;font-size:14px}
+.job h3{font-size:22px}
+.job .r{color:var(--red);font-weight:600;margin:4px 0 12px}
+.job h4{font:600 16px "Inter Tight",sans-serif;margin:16px 0 4px}
+.job ul{margin:0;padding-left:20px}
+.job li{margin-bottom:5px}
+.job li::marker{color:var(--red)}
+.job b{font-weight:600}
+@media(max-width:760px){.job{grid-template-columns:minmax(0,1fr);gap:8px}}
+
+/* skills */
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px)}
+@media(max-width:860px){.two{grid-template-columns:minmax(0,1fr)}}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips span{padding:8px 14px;border-radius:999px;background:var(--bg);border:1px solid var(--line);font-size:15px;font-weight:500}
+.sk{display:grid;grid-template-columns:190px minmax(0,1fr);gap:4px 18px}
+.sk dt{font-weight:600;padding:10px 0;border-top:1px solid var(--line)}
+.sk dd{margin:0;padding:10px 0;border-top:1px solid var(--line)}
+@media(max-width:520px){.sk{grid-template-columns:minmax(0,1fr)}.sk dd{border-top:0;padding-top:0}}
+.sub{font:600 15px Inter,sans-serif;color:var(--mute);margin:0 0 14px}
+
+/* certs */
+.certs{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
+.cert{display:flex;gap:14px;align-items:center;padding:16px;border:1px solid var(--line);border-radius:10px;background:var(--card)}
+.badge{flex:none;width:72px;height:72px;object-fit:contain}
+.cert b{display:block;font-weight:600;line-height:1.3}
+.cert span{font-size:13.5px;color:var(--mute)}
+
+/* education */
+.edu h3{font-size:22px}
+.edu .r{color:var(--red);font-weight:600;margin:4px 0 10px}
+.ap{margin:0;padding:0;list-style:none}
+.ap li{padding:14px 0;border-top:1px solid var(--line)}
+.ap li b{display:block;font-weight:600}
+.aw{list-style:none;margin:0;padding:0}
+.aw li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;padding:12px 0;border-top:1px solid var(--line)}
+.aw li time{color:var(--mute);font-size:14px;white-space:nowrap}
+.aw b{color:var(--red);font-weight:700}
+
+/* life */
+.life{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.life img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:8px}
+@media(max-width:700px){.life{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* refs + contact */
+.refs{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px}
+.refs div{padding:18px;border:1px solid var(--line);border-radius:10px;background:var(--card)}
+.refs b{display:block;font-size:17px;margin-bottom:4px}
+.refs span{color:var(--mute);font-size:14.5px;display:block}
+.refs a{color:var(--red);font-weight:600;font-size:15px;display:inline-block;margin-top:8px}
+footer{background:var(--dark);color:#fff}
+footer h2{color:#fff}
+footer p{color:#b7c0c8;max-width:56ch;margin:-12px 0 26px}
+.contact{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));max-width:760px;gap:12px}
+.contact a{display:flex;align-items:center;gap:14px;padding:16px 18px;border:1px solid #2b3137;border-radius:10px;text-decoration:none;color:#fff}
+.contact a:hover{border-color:#4ade80}
+.contact svg{flex:none;width:40px;height:40px;padding:9px;border-radius:50%;background:#15803d;fill:#fff}
+.contact small{display:block;color:#8f99a2;font-size:13px;margin-bottom:2px}
+.contact strong{font-weight:600;overflow-wrap:anywhere}
+.fine{margin-top:40px;padding-top:18px;border-top:1px solid #2b3137;font-size:13px;color:#8f99a2}
+
+/* ===== Liquid glass theme ===== */
+:root,:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark;--bg:#060a09;--ink:#eef4f1;--mute:#a8b7b1;--line:rgba(255,255,255,.12);--card:rgba(255,255,255,.06);--panel:transparent;--red:#5ee69a;--dark:transparent;
+--glass:linear-gradient(140deg,rgba(255,255,255,.13),rgba(255,255,255,.035) 55%,rgba(255,255,255,.07));--gb:1px solid rgba(255,255,255,.16);
+--gs:inset 0 1px 0 rgba(255,255,255,.28),inset 0 -1px 0 rgba(255,255,255,.05),0 10px 40px rgba(0,0,0,.35)}
+body{background:#060a09}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:
+ radial-gradient(42vmax 42vmax at 8% 12%,rgba(34,197,94,.38),transparent 65%),
+ radial-gradient(38vmax 38vmax at 92% 30%,rgba(20,184,166,.30),transparent 65%),
+ radial-gradient(46vmax 46vmax at 50% 105%,rgba(22,101,52,.45),transparent 65%),
+ radial-gradient(30vmax 30vmax at 75% 75%,rgba(56,189,248,.14),transparent 65%),#060a09}
+.panel{background:transparent}
+.glass,nav .wrap,.card,.cert,.refs div,.contact a,.stats,.job,.hero figure,.chips span,dialog,.aw,.sk,.life img{
+ background:var(--glass);border:var(--gb);box-shadow:var(--gs);-webkit-backdrop-filter:blur(20px) saturate(170%);backdrop-filter:blur(20px) saturate(170%)}
+nav{background:transparent;top:12px;padding-inline:max(3vw,10px);margin-top:12px}
+nav .wrap{max-width:1240px;margin:0 auto;border-radius:999px;padding-inline:22px;min-height:58px;background:linear-gradient(140deg,rgba(20,28,25,.72),rgba(20,28,25,.5))}
+nav .scroll a{border-radius:999px;color:#cfdad5}
+nav .scroll a:hover{background:rgba(255,255,255,.1)}
+.btn{border-radius:999px;border:var(--gb);background:var(--glass);box-shadow:var(--gs);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+.btn.red{background:linear-gradient(180deg,#4ade80,#16a34a);border-color:rgba(255,255,255,.3);color:#04130a;box-shadow:inset 0 1px 0 rgba(255,255,255,.6),0 8px 26px rgba(34,197,94,.35)}
+.hero figure{border-radius:28px;padding:10px}
+.hero figure img{border-radius:20px}
+.hero figcaption{left:22px;bottom:22px;border-radius:999px;padding:7px 14px;background:rgba(10,16,14,.55);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border:var(--gb)}
+.hero .tag{color:var(--red)}
+.stats{max-width:1240px;margin:0 auto;border-radius:28px;width:calc(100% - 2*max(5vw,16px));overflow:hidden}
+.stats div{border-left:1px solid rgba(255,255,255,.1)}
+.stats strong em{color:#5ee69a}
+@media(max-width:760px){.stats div{border-top:1px solid rgba(255,255,255,.1)}}
+.card{border-radius:24px;padding:8px;gap:0}
+.card img{border-radius:17px}
+.card:hover{box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 18px 50px rgba(0,0,0,.45),0 0 0 1px rgba(94,230,154,.35)}
+.job{border-radius:26px;padding:26px!important;margin-bottom:18px;border-top:var(--gb)}
+.chips span{border-radius:999px}
+.sk,.aw{border-radius:22px;padding:6px 20px}
+.sk dt:first-of-type,.sk dt:first-of-type+dd,.aw li:first-child{border-top:0}
+.cert{border-radius:22px}
+.refs div{border-radius:22px}
+.refs a{color:var(--red)}
+.life img{border-radius:22px;padding:6px}
+footer{background:transparent}
+footer p{color:var(--mute)}
+.contact a{border-radius:22px;color:var(--ink)}
+.contact a:hover{border-color:rgba(94,230,154,.6)}
+.contact svg{background:linear-gradient(180deg,#4ade80,#16a34a);fill:#04130a}
+.fine{border-top:1px solid rgba(255,255,255,.1)}
+dialog{border-radius:28px;background:linear-gradient(140deg,rgba(24,34,30,.88),rgba(12,18,16,.9))}
+dialog::backdrop{background:rgba(3,6,5,.55);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.slides{background:#eef2f0;border-radius:18px;margin-inline:14px}
+.x{border-radius:999px;border:var(--gb);background:var(--glass)}
+.nav2{background:rgba(10,16,14,.55);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border:var(--gb);left:auto}
+.prev{left:24px}.next{right:24px}
+.thumbs img{border-radius:10px}
+.thumbs button{border-radius:12px}
+.ri{display:flex;flex-wrap:wrap;gap:12px}
+.rb{position:relative;min-height:46px;padding:10px 20px;border-radius:999px;font:600 15px Inter,sans-serif;color:var(--ink);cursor:pointer;background:var(--glass);border:var(--gb);box-shadow:var(--gs);-webkit-backdrop-filter:blur(20px) saturate(170%);backdrop-filter:blur(20px) saturate(170%);transition:border-color .2s,box-shadow .2s}
+.rb:hover,.rb.on,.rb:focus-visible{border-color:rgba(94,230,154,.7);box-shadow:var(--gs),0 0 18px rgba(94,230,154,.35)}
+.tip{position:absolute;z-index:30;bottom:calc(100% + 12px);left:50%;transform:translateX(calc(-50% + var(--dx,0px)));width:max-content;max-width:min(300px,calc(100vw - 32px));padding:12px 16px;border-radius:16px;font:400 14px/1.45 Inter,sans-serif;text-align:left;color:#eef4f1;background:linear-gradient(140deg,rgba(28,44,37,.92),rgba(14,22,19,.94));border:var(--gb);box-shadow:var(--gs);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);opacity:0;visibility:hidden;pointer-events:none;transition:opacity .18s,visibility .18s}
+.rb:hover .tip,.rb.on .tip,.rb:focus-visible .tip{opacity:1;visibility:visible}
+
+/* ===== Interactive layer ===== */
+#glow{position:fixed;left:0;top:0;width:520px;height:520px;margin:-260px 0 0 -260px;border-radius:50%;pointer-events:none;z-index:-1;background:radial-gradient(circle,rgba(94,230,154,.22),rgba(45,212,191,.08) 45%,transparent 70%);transform:translate3d(50vw,30vh,0);will-change:transform}
+#bar{position:fixed;left:0;top:0;height:3px;width:100%;transform-origin:0 50%;transform:scaleX(0);z-index:40;background:linear-gradient(90deg,#16a34a,#5ee69a,#2dd4bf);box-shadow:0 0 12px rgba(94,230,154,.7);pointer-events:none}
+.card,.hero figure{position:relative;transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .25s ease,box-shadow .2s}
+.card.tilting,.hero figure.tilting{transition:transform .06s linear,box-shadow .2s}
+.card::after,.hero figure::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .25s;background:radial-gradient(320px circle at var(--mx,50%) var(--my,50%),rgba(255,255,255,.22),transparent 60%)}
+.card.tilting::after,.hero figure.tilting::after{opacity:1}
+.btn,.card,.contact a,.cert{position:relative;overflow:hidden}
+.rip{position:absolute;width:16px;height:16px;margin:-8px 0 0 -8px;border-radius:50%;pointer-events:none;background:radial-gradient(circle,rgba(255,255,255,.55),rgba(94,230,154,.25) 55%,transparent 70%);animation:rip .7s ease-out forwards}
+@keyframes rip{from{transform:scale(1);opacity:1}to{transform:scale(28);opacity:0}}
+.seen-tag{position:absolute;top:16px;right:16px;z-index:2;display:none;align-items:center;gap:6px;padding:5px 10px;border-radius:999px;font:600 12.5px Inter,sans-serif;color:#04130a;background:linear-gradient(180deg,#5ee69a,#22c55e);box-shadow:0 4px 14px rgba(34,197,94,.45)}
+.card.seen .seen-tag{display:inline-flex}
+#xp{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:max(16px,env(safe-area-inset-bottom,0px));z-index:35;display:flex;align-items:center;gap:12px;min-height:52px;padding:8px 18px 8px 8px;border-radius:999px;color:var(--ink);font:600 14px Inter,sans-serif;cursor:pointer;background:linear-gradient(140deg,rgba(28,44,37,.82),rgba(14,22,19,.86));border:var(--gb);box-shadow:var(--gs);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px)}
+#xp svg{width:38px;height:38px;transform:rotate(-90deg)}
+#xp circle{fill:none;stroke-width:4}
+#xp .bg{stroke:rgba(255,255,255,.14)}
+#xp .fg{stroke:#5ee69a;stroke-linecap:round;transition:stroke-dashoffset .5s}
+#xp small{display:block;font-weight:400;font-size:12.5px;color:var(--mute)}
+#xp.done{border-color:rgba(94,230,154,.7)}
+@media(max-width:600px){#xp{padding-right:14px;min-height:46px}#xp svg{width:32px;height:32px}.seen-tag{top:12px;right:12px;padding:4px 8px;font-size:11.5px}}
+@media(prefers-reduced-motion:reduce){#glow{display:none}.card,.hero figure{transform:none!important;transition:none}.rip{display:none}#xp .fg{transition:none}}
+
+#mesh{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+#ring,#dot{position:fixed;left:0;top:0;z-index:60;pointer-events:none;border-radius:50%;opacity:0;transition:opacity .2s}
+#ring{width:38px;height:38px;margin:-19px 0 0 -19px;border:1.5px solid rgba(94,230,154,.85);background:rgba(94,230,154,.06);box-shadow:0 0 18px rgba(94,230,154,.35),inset 0 0 10px rgba(255,255,255,.12);transition:opacity .2s,width .2s,height .2s,margin .2s,background .2s}
+#dot{width:6px;height:6px;margin:-3px 0 0 -3px;background:#5ee69a;box-shadow:0 0 10px #5ee69a}
+body.cur #ring,body.cur #dot{opacity:1}
+body.hot #ring{width:64px;height:64px;margin:-32px 0 0 -32px;background:rgba(94,230,154,.12)}
+body.down #ring{width:28px;height:28px;margin:-14px 0 0 -14px}
+@media(prefers-reduced-motion:reduce){#ring,#dot{display:none}}
+
+@media(max-width:600px){
+ .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+ .card{border-radius:18px;padding:6px}.card img{border-radius:13px}
+ .card .t{padding:10px 8px 10px}.card h3{font-size:15px}.card p{display:none}.card small{font-size:12px}
+ .job{padding:18px!important;border-radius:20px}
+ nav .wrap{padding-inline:8px}
+ nav .scroll{-webkit-mask-image:linear-gradient(90deg,#000 85%,transparent);mask-image:linear-gradient(90deg,#000 85%,transparent)}
+ .hero figure{border-radius:22px;padding:6px}.hero figure img{border-radius:17px}
+}
+
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.tip,.rb{transition:none}.card{transition:none}.card:hover{transform:none}}
+</style>
+</head>
+<body>
+
+<canvas id="mesh" aria-hidden="true"></canvas><div id="ring" aria-hidden="true"></div><div id="dot" aria-hidden="true"></div><div id="glow" aria-hidden="true"></div><div id="bar" aria-hidden="true"></div>
+<button id="xp" type="button" aria-label="Projects explored"><svg viewBox="0 0 40 40" aria-hidden="true"><circle class="bg" cx="20" cy="20" r="16"/><circle class="fg" id="xpr" cx="20" cy="20" r="16" stroke-dasharray="100.5" stroke-dashoffset="100.5"/></svg><span><span id="xpt">0 of 12 projects explored</span><small id="xps">Tap a project to open it</small></span></button>
+<nav aria-label="Sections"><div class="wrap">
+  <b>Nakib Hasan<i>.</i></b>
+  <div class="scroll">
+    <a href="#research">Research</a><a href="#work">Work</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#certifications">Certifications</a><a href="#education">Education</a><a href="#contact">Contact</a>
+  </div>
+</div></nav>
+
+<header class="band"><div class="wrap hero">
+  <div>
+    <p class="tag">Prospective PhD researcher · Mechanical Design Engineer</p>
+    <h1>Md. Nakib Hasan</h1>
+    <p class="role">Seeking PhD positions in robotics, additive manufacturing, materials and composites</p>
+    <p class="sum">Mechanical Design Engineer with 3+ years of R&amp;D experience taking robotics, drone and precision mechanical systems from concept to field-deployed hardware, including remotely operated vehicles (ROVs) in active service and an AGV in production use. Proven in design-for-manufacture, simulation-driven weight optimization (cut a robot carrier body from 30 kg to 2.5 kg) and building in-house carbon fiber composite capability from the ground up.</p>
+    <div class="cta">
+      <a class="btn red" href="#work">See my work</a>
+      <a class="btn" href="mailto:nakibhasan304@gmail.com">Email me</a>
+      <a class="btn" href="http://www.linkedin.com/in/nakib-hasan5" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.75h4V21H3zM9.5 9.75h3.8v1.6h.06c.53-1 1.83-2.06 3.77-2.06 4.03 0 4.77 2.65 4.77 6.1V21h-4v-5.02c0-1.2-.02-2.74-1.67-2.74-1.67 0-1.93 1.3-1.93 2.65V21h-4z"/></svg>LinkedIn</a>
+    </div>
+  </div>
+  <figure>
+    <img src="img/hero.jpg" alt="Nakib Hasan seated in front of two white tracked ROVs at AUST" fetchpriority="high">
+    <figcaption>With the large-platform ROVs</figcaption>
+  </figure>
+</div></header>
+
+<section class="stats" aria-label="Key figures">
+  <div><strong>92<em>%</em></strong><span>ROV carrier body weight cut, 30 kg to 2.5 kg</span></div>
+  <div><strong>5</strong><span>ROV units built across two platforms</span></div>
+  <div><strong>6</strong><span>SOLIDWORKS certifications, including CSWP</span></div>
+  <div><strong>3<em>+</em></strong><span>years in robotics and UAV R&amp;D</span></div>
+</section>
+
+<section id="research" class="band"><div class="wrap">
+  <h2>Research interests</h2>
+  <div class="ri" id="ri">
+    <button class="rb" type="button" aria-describedby="rt0">Robotics<span class="tip" role="tooltip" id="rt0">Field robots and mobile manipulators: tracked drive systems, flipper and arm mechanisms, from design to deployed ROVs.</span></button>
+    <button class="rb" type="button" aria-describedby="rt1">Additive manufacturing<span class="tip" role="tooltip" id="rt1">3D printing for functional parts and fast prototyping (FDM and SLA); SOLIDWORKS Additive Manufacturing certified.</span></button>
+    <button class="rb" type="button" aria-describedby="rt2">Materials<span class="tip" role="tooltip" id="rt2">How processing and treatment change material behavior, from my B.Sc. thesis on chemically treated kenaf fiber.</span></button>
+    <button class="rb" type="button" aria-describedby="rt3">Composites<span class="tip" role="tooltip" id="rt3">Carbon fiber layup and process development for lightweight, high-stiffness robot and drone structures.</span></button>
+  </div>
+</div></section>
+
+<section id="work" class="band"><div class="wrap">
+  <h2>Selected work</h2>
+  <p class="intro">From CAD to carbon fiber to field testing. Open any project to see renders and photos of the built hardware.</p>
+  <div class="grid" id="grid"></div>
+</div></section>
+
+<section id="experience" class="band panel"><div class="wrap">
+  <h2>Experience</h2>
+
+  <article class="job">
+    <div class="when">July 2024 – Present<span>Dhaka, Bangladesh</span></div>
+    <div>
+      <h3>Cybernetics Hi-Tech Solutions (Pvt.) Ltd.</h3>
+      <p class="r">Mechanical Engineer, R&amp;D</p>
+      <h4>Man-Transportable ROV</h4>
+      <ul>
+        <li>Redesigned the carrier body and flipper system through iterative design and simulation, cutting body weight by <b>92% (30 kg → 2.5 kg)</b> and wheel weight by <b>50% (4 kg → 2 kg)</b>.</li>
+        <li>Designed the complete carrier: drive system, flipper system, belt dynamic tensioning, flipper independence mechanism, drive motor mounting and a plug-and-play arm mounting interface.</li>
+        <li>Developed the carbon fiber process for the covers and carrier body, ran production and assembled the robots: <b>2 units</b> built, now in maneuverability testing ahead of delivery for field operations.</li>
+      </ul>
+      <h4>Automated Guided Vehicle (AGV)</h4>
+      <ul><li>Led the first-generation design, manufacturing and assembly from concept to production; the AGV is now <b>deployed in the RMG sector</b>, improving operational efficiency and worker safety.</li></ul>
+      <h4>Carbon Fiber Composite Lab &amp; Process Development</h4>
+      <ul><li>Built an in-house composite manufacturing lab from scratch, enabling end-to-end production of high-strength carbon fiber parts for robotics and <b>removing dependence on external suppliers</b>.</li></ul>
+      <h4>UAV Programs: Surveillance, Fixed-Wing VTOL &amp; Heavy-Payload Drones</h4>
+      <ul>
+        <li>Designed and manufactured a carbon fiber frame for a target-tracking surveillance drone using in-house composite plate fabrication, reducing weight while keeping the rigidity needed for precision payloads.</li>
+        <li>Performed aerodynamic and thrust calculations to size propulsion and structure for a hybrid VTOL/fixed-wing prototype that <b>achieved stable transition flight</b>.</li>
+        <li>Built thrust–power–payload models for <b>30, 50 and 100 kg</b> payload classes to optimize endurance and lift, driving propulsion and structural sizing decisions.</li>
+      </ul>
+      <h4>Product Design &amp; R&amp;D Infrastructure</h4>
+      <ul>
+        <li>Designed a compact, ergonomic first-generation energy meter enclosure, selecting materials and process for cost-effective, high-volume production.</li>
+        <li>Designed a drone motor thrust-testing rig for propulsion validation and an automatic battery soldering station that increased in-house battery pack assembly throughput.</li>
+      </ul>
+    </div>
+  </article>
+
+  <article class="job">
+    <div class="when">Nov 2023 – July 2024<span>Dhaka, Bangladesh</span></div>
+    <div>
+      <h3>Spectrum Engineering Consortium (Pvt.) Ltd.</h3>
+      <p class="r">Mechanical Engineer, R&amp;D</p>
+      <p style="margin:0 0 8px">Large-platform ROV, 2nd and 3rd generations: <b>3 units</b> built and deployed in field operations.</p>
+      <ul>
+        <li>Developed the full pan-tilt-zoom thermal camera mechanism, the drive system motor coupler and a wire management box over the cover, and assembled all the robots.</li>
+        <li>Diagnosed a critical gripper mechanism failure and resolved it by replacing the screw rod with a lead screw, improving motion stability and reliability.</li>
+        <li>Designed key mechanical components and supervised their manufacture across conventional and advanced processes.</li>
+        <li>Upgraded the PTZ camera system with improved motors and precision bearings for smoother, more stable motion.</li>
+        <li>Delivered end-user training on system operation and maintenance.</li>
+      </ul>
+    </div>
+  </article>
+</div></section>
+
+<section id="skills" class="band"><div class="wrap two">
+  <div>
+    <h2>Skills</h2>
+    <p class="sub">Core competencies</p>
+    <div class="chips">
+      <span>Mechanical Design &amp; 3D CAD</span><span>Design for Manufacturing (DFM)</span><span>FEA &amp; Design Validation</span><span>Robotics &amp; Mechanisms</span><span>UAV Structures &amp; Propulsion</span><span>Carbon Fiber Composites</span><span>Prototyping &amp; Testing</span><span>Engineering Drawings &amp; GD&amp;T</span><span>Manufacturing Supervision</span>
+    </div>
+  </div>
+  <div>
+    <h2 aria-hidden="true" style="visibility:hidden">Tools</h2>
+    <p class="sub">Tools and processes</p>
+    <dl class="sk">
+      <dt>CAD</dt><dd>SOLIDWORKS, Fusion 360, Shapr3D</dd>
+      <dt>Simulation &amp; Analysis</dt><dd>Ansys Workbench, SimScale, MATLAB</dd>
+      <dt>Additive Manufacturing</dt><dd>FDM and SLA 3D printing, PrusaSlicer, Chitubox, Bambu Lab</dd>
+      <dt>Manufacturing</dt><dd>Carbon fiber composite layup (plate and robotic part fabrication), machining and fabrication supervision</dd>
+      <dt>Visual &amp; Technical Media</dt><dd>Adobe Illustrator, Photoshop, After Effects, Premiere Pro, Procreate</dd>
+    </dl>
+  </div>
+</div></section>
+
+<section id="certifications" class="band panel"><div class="wrap">
+  <h2>Certifications</h2>
+  <div class="certs" id="certs"></div>
+</div></section>
+
+<section id="education" class="band"><div class="wrap two">
+  <div class="edu">
+    <h2>Education</h2>
+    <h3>Ahsanullah University of Science and Technology (AUST)</h3>
+    <p class="r">B.Sc. in Mechanical Engineering · CGPA 3.32 / 4.00</p>
+    <p style="margin:0 0 6px;color:var(--mute)">June 2019 – Nov 2023 · Dhaka, Bangladesh</p>
+    <p><b>Thesis:</b> Effects of Chemical Treatments on the Tensile Properties of Kenaf Fiber, investigating how chemical modification alters the surface structure of natural fibers.</p>
+    <p class="sub" style="margin-top:28px">Academic projects</p>
+    <ul class="ap">
+      <li><b>AUST Mars Rover – 4-Wheel Bar-Differential Rover</b>Led the mechanical and design section for the design, analysis and manufacture of a Mars rover entered in the University Rover Challenge (URC) 2022, USA.</li>
+      <li><b>Rough-Terrain Robot with Rocker-Bogie and Bar-Differential Mechanism</b>Built a rover that climbed 2–3 ft terrain obstacles using an angular bar-differential design.</li>
+      <li><b>Cleanzy – Drain Cleaning Robot</b>Concept design of an easy-to-build drain cleaning robot for Bangladesh; winner of the Kambaii Robotic Toolkit Design Competition, CRID Robotics Labs, USA.</li>
+    </ul>
+  </div>
+  <div>
+    <h2>Honors &amp; awards</h2>
+    <ul class="aw" id="awards"></ul>
+    <p class="sub" style="margin-top:34px">Leadership &amp; activities</p>
+    <ul class="ap">
+      <li><b>General Secretary, AUST Innovation and Design Club</b>Nov 2022 – May 2023; Graphics Team Lead, Jun 2022 – May 2023</li>
+      <li><b>Mechanical Section Lead, AUST Mars Rover</b>Mar – Jul 2022, leading development and supervision; Mechanical Designer, May 2020 – Jul 2022</li>
+      <li><b>Organizer</b>MINDSPARKS’22, AUST Innovation and Design Club (Jun 2022) and MECHCELLENCE 1.0, AUST Mechanical Society (Feb 2023)</li>
+      <li><b>Co-Instructor, Introduction to SOLIDWORKS workshop</b>AUST Mechanical Society (Aug 2022)</li>
+    </ul>
+  </div>
+</div></section>
+
+<section class="band panel" aria-labelledby="lifeh"><div class="wrap">
+  <h2 id="lifeh">Gallery</h2>
+  <div class="life">
+    <img src="img/life-1.jpg" alt="Assembling a tracked robot chassis on the workbench" loading="lazy">
+    <img src="img/life-2.jpg" alt="Laying up carbon fiber parts in the composite lab" loading="lazy">
+    <img src="img/life-3.jpg" alt="Field testing a fixed-wing VTOL drone" loading="lazy">
+    <img src="img/life-4.jpg" alt="Standing beside the large-platform ROV" loading="lazy">
+  </div>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <h2>References</h2>
+  <div class="refs">
+    <div><b>Dr. Md. Shahnewaz Bhuiyan</b><span>Professor and Head of Department</span><span>Dept. of Mechanical &amp; Production Engineering</span><span>AUST, Dhaka-1208, Bangladesh</span><a href="mailto:newaz.mpe@aust.edu">newaz.mpe@aust.edu</a></div>
+    <div><b>Prof. Dr. Dewan Hasan Ahmed</b><span>Professor</span><span>Dept. of Mechanical &amp; Production Engineering</span><span>AUST, Dhaka-1208, Bangladesh</span><a href="mailto:dhahmed.mpe@aust.edu">dhahmed.mpe@aust.edu</a></div>
+  </div>
+</div></section>
+
+<footer id="contact" class="band"><div class="wrap">
+  <h2>Get in touch</h2>
+  <p>I am looking for PhD positions and research collaborations in robotics, additive manufacturing, materials and composites. Email or LinkedIn is the quickest way to reach me.</p>
+  <div class="contact">
+    <a href="mailto:nakibhasan304@gmail.com"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1zm9 7.2L4 7.4V17h16V7.4zM5.2 7 12 11l6.8-4z"/></svg><span><small>Email</small><strong>nakibhasan304@gmail.com</strong></span></a>
+    <a href="http://www.linkedin.com/in/nakib-hasan5" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.75h4V21H3zM9.5 9.75h3.8v1.6h.06c.53-1 1.83-2.06 3.77-2.06 4.03 0 4.77 2.65 4.77 6.1V21h-4v-5.02c0-1.2-.02-2.74-1.67-2.74-1.67 0-1.93 1.3-1.93 2.65V21h-4z"/></svg><span><small>LinkedIn</small><strong>linkedin.com/in/nakib-hasan5</strong></span></a>
+  </div>
+  <div class="fine">© 2026 Md. Nakib Hasan · Dhaka, Bangladesh</div>
+</div></footer>
+
+<dialog id="dlg" aria-labelledby="dt">
+  <div class="dhead"><div><small id="dc"></small><h3 id="dt"></h3></div><button class="x" id="dx" aria-label="Close">×</button></div>
+  <div class="car">
+    <div class="slides" id="slides" tabindex="0" aria-label="Project images"></div>
+    <button class="nav2 prev" id="pv" aria-label="Previous image">‹</button>
+    <button class="nav2 next" id="nx" aria-label="Next image">›</button>
+  </div>
+  <div class="thumbs" id="th"></div>
+  <div class="dbody" id="db"></div>
+</dialog>
+
+<script>
+{
+const P=[
+ {id:'eod-mt',r:['Designed the complete carrier: drive system, flipper system, belt dynamic tensioning system, flipper independence mechanism and drive motor mounting.', 'Designed the plug-and-play arm mounting interface.', 'Developed the carbon fiber process for the covers and carrier body, and ran their production.', 'Assembled all the parts into the finished robots.'],n:5,c:'Robotics · Cybernetics',t:'Man-transportable ROV',s:'Carrier body and flipper redesign that cut body weight by 92%.',
+  d:['Redesigned the carrier body and flipper system through iterative design and simulation, cutting body weight by 92% (30 kg → 2.5 kg) and wheel weight by 50% (4 kg → 2 kg).','Built and assembled 2 units, now in maneuverability testing ahead of delivery for field operations.']},
+ {id:'eod-lp',r:['Improved the gripper system.', 'Developed the full pan-tilt-zoom thermal camera mechanism.', 'Designed the drive system motor coupler and the wire management box over the cover.', 'Assembled all the robots.'],n:5,c:'Robotics · Spectrum Engineering',t:'Large-platform ROV',s:'2nd and 3rd generation ROV; 3 units built and deployed in the field.',
+  d:['3 units of the 2nd and 3rd generation built and deployed in field operations.','Diagnosed a critical gripper mechanism failure and resolved it by replacing the screw rod with a lead screw, improving motion stability and reliability.','Designed key mechanical components and supervised their manufacture across conventional and advanced processes.','Delivered end-user training on system operation and maintenance.']},
+ {id:'cargo',r:['Calculated thrust and power requirements and selected the motors and batteries.', 'Optimized weight across payload classes.'],n:6,c:'UAV · Cybernetics',t:'Heavy-payload cargo drone',s:'Thrust–power–payload models for 30, 50 and 100 kg payload classes.',
+  d:['Built thrust–power–payload models for 30, 50 and 100 kg payload classes to optimize endurance and lift, driving propulsion and structural sizing decisions.']},
+ {id:'surv',r:['Calculated and selected motors and battery sizing for a lightweight build.', 'Made the carbon fiber mounts and body.', 'Developed a VTOL prototype.'],n:6,c:'UAV · Cybernetics',t:'Target-tracking surveillance drone',s:'Carbon fiber frame made from in-house composite plate.',
+  d:['Designed and manufactured a carbon fiber frame for a target-tracking surveillance drone using in-house composite plate fabrication, reducing weight while keeping the rigidity needed for precision payloads.']},
+ {id:'cf',r:['Set up a full carbon fiber composites lab from scratch.', 'Developed the layup process used for robot and drone parts.'],n:6,c:'Manufacturing · Cybernetics',t:'Carbon fiber composite manufacturing',s:'In-house composite lab built from scratch for robot and drone parts.',
+  d:['Built an in-house composite manufacturing lab from scratch, enabling end-to-end production of high-strength carbon fiber parts for robotics and removing dependence on external suppliers.','Carbon fiber layup for plates, tubes and robotic parts.']},
+ {id:'rig',r:['Designed the rig as an in-house lab instrument for propulsion testing.'],n:2,c:'Test equipment · Cybernetics',t:'Drone motor testing rig',s:'Thrust-testing rig for propulsion validation.',
+  d:['Designed a drone motor thrust-testing rig for propulsion validation.']},
+ {id:'ptz',r:['Developed the full pan-tilt-zoom thermal camera mechanism for the large-platform ROV.'],n:4,c:'Robotics · Spectrum Engineering',t:'Pan-tilt-zoom thermal camera',s:'PTZ camera upgrade with improved motors and precision bearings.',
+  d:['Upgraded the PTZ camera system with improved motors and precision bearings for smoother, more stable motion.']},
+ {id:'meter',r:['Designed and developed the first-generation enclosure prototype.'],n:2,c:'Product design · Cybernetics',t:'Energy meter enclosure',s:'Compact, ergonomic first-generation enclosure for volume production.',
+  d:['Designed a compact, ergonomic first-generation energy meter enclosure, selecting materials and process for cost-effective, high-volume production.']},
+ {id:'solder',r:['Designed and manufactured the station as an in-house lab instrument.'],n:2,c:'Automation · Cybernetics',t:'Automatic soldering station',s:'Raised in-house battery pack assembly throughput.',
+  d:['Designed an automatic battery soldering station that increased in-house battery pack assembly throughput.']},
+ {id:'rover',n:6,c:'Academic · AUST',t:'AUST Mars Rover',s:'4-wheel bar-differential rover for URC 2022, USA.',
+  d:['Led the mechanical and design section for the design, analysis and manufacture of a Mars rover entered in the University Rover Challenge (URC) 2022, USA.','Mechanical Section Lead (Mar – Jul 2022); Mechanical Designer (May 2020 – Jul 2022).']},
+ {id:'jeep',n:6,c:'CAD modeling',t:'Jumbo battle jeep',s:'Detailed vehicle body and weapon concept modeled in SOLIDWORKS.',
+  d:['A detailed vehicle concept model built in SOLIDWORKS, from body panels to wheels.']},
+ {id:'misc',n:6,c:'CAD modeling',t:'Product and surface modeling',s:'Bottle, watch, chair, hammer and other rendered studies.',
+  d:['Rendered product and surface modeling studies, including a bottle, a wristwatch, a chair and a hammer.']},
+];
+const C=[
+ ['cswp','SOLIDWORKS CAD Design Professional (CSWP)','Dec 2024','C-GA8YJUNP4B'],
+ ['wd','CSWPA – Weldments (CSWP-WD)','Dec 2026','C-VL5G9JZ3UY'],
+ ['dt','CSWPA – Drawing Tools (CSWP-DT)','Dec 2026','C-E39A2YMSKH'],
+ ['sm','CSWPA – Sheet Metal (CSWP-SM)','Dec 2025','C-Z3LVAU8M49'],
+ ['cswa','SOLIDWORKS CAD Design Associate (CSWA)','Feb 2022','C-83RQHBVMDW'],
+ ['am','SOLIDWORKS Additive Manufacturing Associate','Feb 2022','C-Y86MKLDXQU'],
+];
+const A=[
+ ['Winner','Kambaii Bangabandhu Robotic Toolkit Design Competition, CRID Robotics Labs, USA','Jun 2022'],
+ ['Winner','60% Scholarship, ISCEA Ptak Prize Global Supply Chain Case Competition','Aug 2022'],
+ ['Winner','AUST Mechanical Project Showcasing','Mar 2022'],
+ ['1st Runner-Up','Innovate, IEOM Society AUST Student Chapter','Aug 2022'],
+ ['1st Runner-Up','Project Showcasing, MINDSPARKS’22','Jun 2022'],
+ ['2nd Runner-Up','NACTAR Robotics Olympiad 2022, Project Showcasing (Senior)','Aug 2022'],
+ ['Top 5 Industrial Projects','University Award, Mujib-100 Industrial Exhibition, IC4IR','Dec 2021'],
+];
+const $=i=>document.getElementById(i);
+$('grid').innerHTML=P.map((p,i)=>`<button class="card" data-i="${i}" aria-haspopup="dialog"><span class="seen-tag">✓ Viewed</span><img src="img/${p.id}-1.jpg" alt="" loading="lazy"><div class="t"><small>${p.c}</small><h3>${p.t}</h3><p>${p.s}</p><div class="n">${p.n} images ›</div></div></button>`).join('');
+$('certs').innerHTML=C.map(c=>`<div class="cert"><img class="badge" src="img/badge-${c[0]}.png" alt="${c[1]} badge" loading="lazy"><div><b>${c[1]}</b><span>Dassault Systèmes · ${c[2]} · ID ${c[3]}</span></div></div>`).join('');
+$('awards').innerHTML=A.map(a=>`<li><span><b>${a[0]}</b>, ${a[1]}</span><time>${a[2]}</time></li>`).join('');
+
+
+const ri=$('ri');
+const place=b=>{const t=b.querySelector('.tip');t.style.setProperty('--dx','0px');const r=t.getBoundingClientRect(),w=document.documentElement.clientWidth;let dx=0;if(r.left<12)dx=12-r.left;else if(r.right>w-12)dx=w-12-r.right;t.style.setProperty('--dx',dx+'px')};
+ri.querySelectorAll('.rb').forEach(b=>{b.addEventListener('mouseenter',()=>place(b));b.addEventListener('focus',()=>place(b))});
+ri.addEventListener('click',e=>{const b=e.target.closest('.rb');if(!b)return;const was=b.classList.contains('on');ri.querySelectorAll('.rb.on').forEach(x=>x.classList.remove('on'));if(!was){b.classList.add('on');place(b)}});
+document.addEventListener('click',e=>{if(!e.target.closest('#ri'))ri.querySelectorAll('.rb.on').forEach(x=>x.classList.remove('on'))});
+addEventListener('keydown',e=>{if(e.key==='Escape')ri.querySelectorAll('.rb.on').forEach(x=>x.classList.remove('on'))});
+const dlg=$('dlg'),sl=$('slides'),th=$('th');
+let cur=0,cnt=0;
+const go=k=>{cur=Math.max(0,Math.min(cnt-1,k));mark();sl.scrollTo({left:sl.clientWidth*cur,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})};
+const mark=()=>th.querySelectorAll('button').forEach((b,j)=>b.setAttribute('aria-current',j===cur));
+function open(i){
+  const p=P[i];cnt=p.n;cur=0;
+  $('dc').textContent=p.c;$('dt').textContent=p.t;
+  const im=[...Array(p.n)].map((_,j)=>`img/${p.id}-${j+1}.jpg`);
+  sl.innerHTML=im.map((s,j)=>`<img src="${s}" alt="${p.t}, image ${j+1} of ${p.n}">`).join('');
+  th.innerHTML=im.map((s,j)=>`<button data-j="${j}" aria-label="Show image ${j+1}"><img src="${s}" alt=""></button>`).join('');
+  $('db').innerHTML=(p.r?'<h4 class="dh">My contribution</h4><ul>'+p.r.map(x=>`<li>${x}</li>`).join('')+'</ul><h4 class="dh">Outcome</h4>':'')+'<ul>'+p.d.map(x=>`<li>${x}</li>`).join('')+'</ul>';
+  dlg.showModal();sl.scrollLeft=0;mark();
+}
+$('grid').addEventListener('click',e=>{const c=e.target.closest('.card');if(c){open(+c.dataset.i);mark2(+c.dataset.i)}});
+$('dx').addEventListener('click',()=>dlg.close());
+dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
+$('pv').addEventListener('click',()=>go(cur-1));
+$('nx').addEventListener('click',()=>go(cur+1));
+th.addEventListener('click',e=>{const b=e.target.closest('button');if(b)go(+b.dataset.j)});
+sl.addEventListener('scroll',()=>{const k=Math.round(sl.scrollLeft/sl.clientWidth);if(k!==cur){cur=k;mark()}},{passive:true});
+
+const RM=matchMedia('(prefers-reduced-motion:reduce)').matches,FINE=matchMedia('(hover:hover) and (pointer:fine)').matches;
+/* glow follows pointer or finger */
+const glow=$('glow');let gx=innerWidth/2,gy=innerHeight*.3,tx=gx,ty=gy,gRun=false;
+const gStep=()=>{gx+=(tx-gx)*.12;gy+=(ty-gy)*.12;glow.style.transform=`translate3d(${gx}px,${gy}px,0)`;if(Math.abs(tx-gx)+Math.abs(ty-gy)>.5)requestAnimationFrame(gStep);else gRun=false};
+if(!RM)addEventListener('pointermove',e=>{tx=e.clientX;ty=e.clientY;if(!gRun){gRun=true;requestAnimationFrame(gStep)}},{passive:true});
+/* scroll progress */
+const bar=$('bar');const onS=()=>{const h=document.documentElement.scrollHeight-innerHeight;bar.style.transform=`scaleX(${h>0?Math.min(1,scrollY/h):0})`};
+addEventListener('scroll',onS,{passive:true});onS();
+/* tilt + glare on fine pointers */
+if(FINE&&!RM)document.querySelectorAll('.card,.hero figure').forEach(el=>{
+  el.addEventListener('pointermove',e=>{const r=el.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;el.classList.add('tilting');el.style.setProperty('--ry',((x-.5)*10).toFixed(2)+'deg');el.style.setProperty('--rx',((.5-y)*10).toFixed(2)+'deg');el.style.setProperty('--mx',(x*100).toFixed(1)+'%');el.style.setProperty('--my',(y*100).toFixed(1)+'%')});
+  el.addEventListener('pointerleave',()=>{el.classList.remove('tilting');el.style.setProperty('--rx','0deg');el.style.setProperty('--ry','0deg')});
+});
+/* liquid ripple on press, mouse or touch */
+if(!RM)document.addEventListener('pointerdown',e=>{const el=e.target.closest('.btn,.card,.contact a,.cert');if(!el)return;const r=el.getBoundingClientRect(),d=document.createElement('span');d.className='rip';d.style.left=(e.clientX-r.left)+'px';d.style.top=(e.clientY-r.top)+'px';el.appendChild(d);setTimeout(()=>d.remove(),750)});
+
+/* engineering node mesh that reacts to pointer / finger */
+const cv=$('mesh'),cx=cv.getContext('2d');let W=0,H=0,N=[],mx=-9999,my=-9999,act=0,meshRun=false;
+const DPR=Math.min(devicePixelRatio||1,1.5);
+const size=()=>{W=innerWidth;H=innerHeight;cv.width=W*DPR;cv.height=H*DPR;cx.setTransform(DPR,0,0,DPR,0,0);
+  const n=Math.min(110,Math.round(W*H/13000));N=[...Array(n)].map(()=>({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.25,vy:(Math.random()-.5)*.25,r:Math.random()*1.4+.8}));if(RM)draw()};
+const LINK=Math.min(150,Math.max(100,innerWidth/10)),R=170;
+function draw(){
+  cx.clearRect(0,0,W,H);
+  for(const p of N){
+    if(!RM){p.x+=p.vx;p.y+=p.vy;if(p.x<0||p.x>W)p.vx*=-1;if(p.y<0||p.y>H)p.vy*=-1;
+      const dx=p.x-mx,dy=p.y-my,d=Math.hypot(dx,dy);if(d<R&&d>0){const f=(1-d/R)*1.6*act;p.x+=dx/d*f;p.y+=dy/d*f}}
+  }
+  for(let i=0;i<N.length;i++){const a=N[i];for(let j=i+1;j<N.length;j++){const b=N[j],d=Math.hypot(a.x-b.x,a.y-b.y);if(d<LINK){cx.strokeStyle=`rgba(94,230,154,${(1-d/LINK)*.32})`;cx.lineWidth=.9;cx.beginPath();cx.moveTo(a.x,a.y);cx.lineTo(b.x,b.y);cx.stroke()}}
+    const dm=Math.hypot(a.x-mx,a.y-my);
+    if(dm<R*1.25&&act>.02){cx.strokeStyle=`rgba(125,240,180,${(1-dm/(R*1.25))*.55*act})`;cx.lineWidth=1;cx.beginPath();cx.moveTo(a.x,a.y);cx.lineTo(mx,my);cx.stroke()}
+    const near=dm<R?(1-dm/R)*act:0;cx.fillStyle=`rgba(${near>.1?'160,255,200':'94,230,154'},${.5+near*.5})`;cx.beginPath();cx.arc(a.x,a.y,a.r+near*2.2,0,7);cx.fill()}
+}
+const loop=()=>{if(document.hidden){meshRun=false;return}act+=((mx>-999?1:0)-act)*.06;draw();requestAnimationFrame(loop)};
+addEventListener('resize',size);size();
+if(!RM){meshRun=true;requestAnimationFrame(loop);document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!meshRun){meshRun=true;requestAnimationFrame(loop)}})}
+addEventListener('pointermove',e=>{mx=e.clientX;my=e.clientY},{passive:true});
+addEventListener('pointerdown',e=>{mx=e.clientX;my=e.clientY},{passive:true});
+document.addEventListener('pointerleave',()=>{mx=my=-9999});
+addEventListener('pointerup',e=>{if(e.pointerType!=='mouse')setTimeout(()=>{mx=my=-9999},900)},{passive:true});
+/* glass cursor ring on mouse */
+if(FINE&&!RM){const ring=$('ring'),dot=$('dot');let rx=0,ry=0,px=0,py=0,rRun=false;
+  const rStep=()=>{rx+=(px-rx)*.2;ry+=(py-ry)*.2;ring.style.transform=`translate3d(${rx}px,${ry}px,0)`;if(Math.abs(px-rx)+Math.abs(py-ry)>.3)requestAnimationFrame(rStep);else rRun=false};
+  addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;px=e.clientX;py=e.clientY;dot.style.transform=`translate3d(${px}px,${py}px,0)`;document.body.classList.add('cur');document.body.classList.toggle('hot',!!e.target.closest('a,button,.card'));if(!rRun){rRun=true;requestAnimationFrame(rStep)}},{passive:true});
+  document.addEventListener('pointerleave',()=>document.body.classList.remove('cur'));
+  addEventListener('pointerdown',()=>document.body.classList.add('down'));addEventListener('pointerup',()=>document.body.classList.remove('down'));
+}
+/* explored tracker */
+let seen=[];try{seen=JSON.parse(localStorage.getItem('nh-seen')||'[]').filter(i=>P[i])}catch(_){}
+const xp=$('xp'),cards=[...document.querySelectorAll('.card')];
+const upd=()=>{const n=seen.length,T=P.length;$('xpr').setAttribute('stroke-dashoffset',(100.5*(1-n/T)).toFixed(1));$('xpt').textContent=n===T?`All ${T} projects explored`:`${n} of ${T} projects explored`;
+  const next=P.findIndex((_,i)=>!seen.includes(i));$('xps').textContent=n===T?'Thanks for looking around':(n?'Next: '+P[next].t:'Tap a project to open it');xp.classList.toggle('done',n===T);cards.forEach((c,i)=>c.classList.toggle('seen',seen.includes(i)))};
+const mark2=i=>{if(!seen.includes(i)){seen.push(i);try{localStorage.setItem('nh-seen',JSON.stringify(seen))}catch(_){}}upd()};
+xp.addEventListener('click',()=>{const next=P.findIndex((_,i)=>!seen.includes(i));if(next<0){document.getElementById('work').scrollIntoView({behavior:RM?'auto':'smooth'});return}cards[next].scrollIntoView({behavior:RM?'auto':'smooth',block:'center'});cards[next].focus({preventScroll:true})});
+upd();
+dlg.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){go(cur+1);e.preventDefault()}if(e.key==='ArrowLeft'){go(cur-1);e.preventDefault()}});
+}
+</script>
+</body>
+</html>
