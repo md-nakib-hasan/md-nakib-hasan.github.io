@@ -524,7 +524,7 @@ function open(i){
   $('db').innerHTML=(p.r?'<h4 class="dh">My contribution</h4><ul>'+p.r.map(x=>`<li>${x}</li>`).join('')+'</ul><h4 class="dh">Outcome</h4>':'')+'<ul>'+p.d.map(x=>`<li>${x}</li>`).join('')+'</ul>';
   dlg.showModal();sl.scrollLeft=0;mark();
 }
-$('grid').addEventListener('click',e=>{const c=e.target.closest('.card');if(c){open(+c.dataset.i);mark2(+c.dataset.i)}});
+$('grid').addEventListener('click',e=>{const c=e.target.closest('.card');if(c){const i=+c.dataset.i;open(i);mark2(i);try{window.goatcounter?.count?.({path:'project-'+P[i].id,title:P[i].t,event:true})}catch(_){}}});
 $('dx').addEventListener('click',()=>dlg.close());
 dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
 $('pv').addEventListener('click',()=>go(cur-1));
@@ -590,5 +590,6 @@ upd();
 dlg.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){go(cur+1);e.preventDefault()}if(e.key==='ArrowLeft'){go(cur-1);e.preventDefault()}});
 }
 </script>
+<script data-goatcounter="https://nhasan.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>
 </html>
