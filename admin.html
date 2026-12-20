@@ -155,6 +155,7 @@ async function api(path,params={}){
   const u=new URL(SITE+'/api/v0/'+path);Object.entries(params).forEach(([k,v])=>u.searchParams.set(k,v));
   const r=await fetch(u,{headers:{Authorization:'Bearer '+token}});
   if(r.status===401||r.status===403)throw new Error('auth');
+  if(r.status===404)return {};
   if(r.status===429){await new Promise(z=>setTimeout(z,1200));return api(path,params)}
   if(!r.ok)throw new Error('HTTP '+r.status);
   return r.json();
@@ -167,7 +168,7 @@ $('sf').addEventListener('submit',async e=>{
   if($('sp').value!==$('sp2').value){$('se').textContent='Passwords do not match.';return}
   $('sb').disabled=true;$('sb').textContent='Testing key…';
   try{
-    token=$('sk').value.trim();await api('stats/total');
+    token=$('sk').value.trim();await api('me');
     const salt=crypto.getRandomValues(new Uint8Array(16)),iv=crypto.getRandomValues(new Uint8Array(12)),iter=310000;
     const k=await key($('su').value,$('sp').value,salt,iter);
     const ct=await crypto.subtle.encrypt({name:'AES-GCM',iv},k,enc.encode(token));
@@ -205,7 +206,7 @@ async function load(){
   const days=+$('rng').value,end=new Date(),start=new Date(Date.now()-days*864e5);start.setMinutes(0,0,0);end.setMinutes(59,59,0);
   const q={start:iso(start),end:iso(end)};
   try{
-    const tot=await api('stats/total',q);await wait(260);
+    const tot=Object.assign({total:0,total_events:0,stats:[]},await api('stats/total',q));await wait(260);
     const hits=await api('stats/hits',{...q,limit:100});await wait(260);
     const st={};
     for(const p of ['toprefs','locations','browsers','systems']){st[p]=(await api('stats/'+p,{...q,limit:10})).stats||[];await wait(260)}
