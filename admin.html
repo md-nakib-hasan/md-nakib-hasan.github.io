@@ -210,7 +210,9 @@ async function load(){
     const hits=await api('stats/hits',{...q,limit:100});await wait(260);
     const st={};
     for(const p of ['toprefs','locations','browsers','systems']){st[p]=(await api('stats/'+p,{...q,limit:10})).stats||[];await wait(260)}
-    const daily=(tot.stats||[]).map(s=>({day:s.day,n:s.daily||0}));
+    const got={};(tot.stats||[]).forEach(x=>got[x.day]=x.daily||0);
+    const ld=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+    const daily=[];for(let i=days-1;i>=0;i--){const d=new Date(Date.now()-i*864e5),k=ld(d);daily.push({day:k,n:got[k]||0})}
     const pages=(hits.hits||[]).filter(h=>!h.event), ev=(hits.hits||[]).filter(h=>h.event);
     $('k1').textContent=(tot.total-(tot.total_events||0)).toLocaleString();
     $('k2').textContent=(tot.total_events||0).toLocaleString();
