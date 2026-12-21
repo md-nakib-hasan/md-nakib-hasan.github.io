@@ -103,6 +103,13 @@ dialog::backdrop{background:rgba(5,6,8,.8)}
 .job .r{color:var(--red);font-weight:600;margin:4px 0 12px}
 .job h4{font:600 16px "Inter Tight",sans-serif;margin:16px 0 4px}
 .job ul{margin:0;padding-left:20px}
+.proj{padding:12px 0;border-top:1px solid var(--line)}.proj:first-of-type{border-top:0}
+.job .proj h4{margin:0 0 4px}.ps{margin:0;color:var(--mute)}
+.proj details{margin-top:6px}.proj summary{cursor:pointer;color:var(--red);font-weight:600;font-size:14px;list-style:none;display:inline-flex;align-items:center;gap:6px}
+.proj summary::-webkit-details-marker{display:none}.proj summary::after{content:"›";transition:transform .2s;display:inline-block}
+.proj details[open] summary{font-size:0}.proj details[open] summary::before{content:"Show less";font-size:14px}.proj details[open] summary::after{transform:rotate(90deg);font-size:14px}
+.proj details ul{margin-top:8px}
+
 .job li{margin-bottom:5px}
 .job li::marker{color:var(--red)}
 .job b{font-weight:600}
@@ -260,6 +267,14 @@ body.down #ring{width:28px;height:28px;margin:-14px 0 0 -14px}
 }
 
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.tip,.rb{transition:none}.card{transition:none}.card:hover{transform:none}}
+
+/* compact first screen so Selected work shows */
+header.band{padding-top:96px!important;padding-bottom:8px!important}
+#work.band{padding-top:20px!important}
+#work h2{font-size:clamp(28px,3vw,38px)}#work .intro{margin:-14px 0 18px}
+.hero img{max-height:min(40vh,360px)!important;width:100%;object-fit:cover}
+h1{font-size:clamp(38px,5vw,60px)}.role{margin:10px 0 12px}.sum{margin-bottom:20px}
+@media(max-width:900px){header.band{padding-top:84px!important}.hero img{max-height:26vh!important}.hero{gap:16px}.sum{display:none}.role{font-size:16px}}
 </style>
 </head>
 <body>
@@ -277,7 +292,7 @@ body.down #ring{width:28px;height:28px;margin:-14px 0 0 -14px}
     <p class="tag">Mechanical Design Engineer</p>
     <h1>Md. Nakib Hasan</h1>
     <p class="role">Prospective PhD researcher in robotics, additive manufacturing, materials and composites</p>
-    <p class="sum">Mechanical Design Engineer with 3+ years of R&amp;D experience taking robotics, drone and precision mechanical systems from concept to field-deployed hardware, including remotely operated vehicles (ROVs) in active service and an AGV in production use. Proven in design-for-manufacture, simulation-driven weight optimization (cut a robot carrier body from 30 kg to 2.5 kg) and building in-house carbon fiber composite capability from the ground up.</p>
+    <p class="sum">3+ years of R&amp;D taking robots, drones and precision mechanisms from CAD to field-deployed hardware: ROVs in active service, an AGV in production and an in-house carbon fiber composites lab.</p>
     <div class="cta">
       <a class="btn red" href="#work">See my work</a>
       <a class="btn" href="mailto:nakibhasan304@gmail.com">Email me</a>
@@ -288,6 +303,12 @@ body.down #ring{width:28px;height:28px;margin:-14px 0 0 -14px}
     <img src="img/hero.jpg" alt="Nakib Hasan seated in front of two white tracked ROVs at AUST" fetchpriority="high">
   </figure>
 </div></header>
+
+<section id="work" class="band"><div class="wrap">
+  <h2>Selected work</h2>
+  <p class="intro">From CAD to carbon fiber to field testing. Tap any project for photos and details.</p>
+  <div class="grid" id="grid"></div>
+</div></section>
 
 <section class="stats" aria-label="Key figures">
   <div><strong>92<em>%</em></strong><span>ROV carrier body weight cut, 30 kg to 2.5 kg</span></div>
@@ -306,12 +327,6 @@ body.down #ring{width:28px;height:28px;margin:-14px 0 0 -14px}
   </div>
 </div></section>
 
-<section id="work" class="band"><div class="wrap">
-  <h2>Selected work</h2>
-  <p class="intro">From CAD to carbon fiber to field testing. Open any project to see renders and photos of the built hardware.</p>
-  <div class="grid" id="grid"></div>
-</div></section>
-
 <section id="experience" class="band panel"><div class="wrap">
   <h2>Experience</h2>
 
@@ -320,27 +335,52 @@ body.down #ring{width:28px;height:28px;margin:-14px 0 0 -14px}
     <div>
       <h3>Cybernetics Hi-Tech Solutions (Pvt.) Ltd.</h3>
       <p class="r">Mechanical Engineer, R&amp;D</p>
-      <h4>Man-Transportable ROV</h4>
+      <div class="proj">
+        <h4>Man-Transportable ROV</h4>
+        <p class="ps">Designed the complete carrier and cut body weight by <b>92%</b> with carbon fiber; 2 units built.</p>
+        <details><summary>See more</summary>
       <ul>
         <li>Designed the carrier body and flipper system through iterative design and simulation, cutting body weight by <b>92% (30 kg → 2.5 kg)</b> and wheel weight by <b>50% (4 kg → 2 kg)</b>.</li>
         <li>Designed the complete carrier: drive system, flipper system, belt dynamic tensioning, flipper independence mechanism, drive motor mounting and a plug-and-play arm mounting interface.</li>
         <li>Developed the carbon fiber process for the covers and carrier body, ran production and assembled the robots: <b>2 units</b> built, now in maneuverability testing ahead of delivery for field operations.</li>
       </ul>
-      <h4>Automated Guided Vehicle (AGV)</h4>
+        </details>
+      </div>
+      <div class="proj">
+        <h4>Automated Guided Vehicle (AGV)</h4>
+        <p class="ps">Led first-gen design to production; now <b>deployed in the RMG sector</b>.</p>
+        <details><summary>See more</summary>
       <ul><li>Led the first-generation design, manufacturing and assembly from concept to production; the AGV is now <b>deployed in the RMG sector</b>, improving operational efficiency and worker safety.</li></ul>
-      <h4>Carbon Fiber Composite Lab &amp; Process Development</h4>
+        </details>
+      </div>
+      <div class="proj">
+        <h4>Carbon Fiber Composite Lab &amp; Process Development</h4>
+        <p class="ps">Built an in-house carbon fiber composites lab <b>from scratch</b>.</p>
+        <details><summary>See more</summary>
       <ul><li>Built an in-house composite manufacturing lab from scratch, enabling end-to-end production of high-strength carbon fiber parts for robotics and <b>removing dependence on external suppliers</b>.</li></ul>
-      <h4>UAV Programs: Surveillance, Fixed-Wing VTOL &amp; Heavy-Payload Drones</h4>
+        </details>
+      </div>
+      <div class="proj">
+        <h4>UAV Programs: Surveillance, Fixed-Wing VTOL &amp; Heavy-Payload Drones</h4>
+        <p class="ps">Carbon fiber drone frames, a VTOL prototype with <b>stable transition flight</b>, and 30–100 kg payload sizing.</p>
+        <details><summary>See more</summary>
       <ul>
         <li>Designed and manufactured a carbon fiber frame for a loitering operation drone using in-house composite plate fabrication, reducing weight while keeping the rigidity needed for precision payloads.</li>
         <li>Performed aerodynamic and thrust calculations to size propulsion and structure for a hybrid VTOL/fixed-wing prototype that <b>achieved stable transition flight</b>.</li>
         <li>Built thrust–power–payload models for <b>30, 50 and 100 kg</b> payload classes to optimize endurance and lift, driving propulsion and structural sizing decisions.</li>
       </ul>
-      <h4>Product Design &amp; R&amp;D Infrastructure</h4>
+        </details>
+      </div>
+      <div class="proj">
+        <h4>Product Design &amp; R&amp;D Infrastructure</h4>
+        <p class="ps">Energy meter enclosure, thrust-test rig and an automatic battery soldering station.</p>
+        <details><summary>See more</summary>
       <ul>
         <li>Designed a compact, ergonomic first-generation energy meter enclosure, selecting materials and process for cost-effective, high-volume production.</li>
         <li>Designed a drone motor thrust-testing rig for propulsion validation and an automatic battery soldering station that increased in-house battery pack assembly throughput.</li>
       </ul>
+        </details>
+      </div>
     </div>
   </article>
 
@@ -349,7 +389,10 @@ body.down #ring{width:28px;height:28px;margin:-14px 0 0 -14px}
     <div>
       <h3>Spectrum Engineering Consortium (Pvt.) Ltd.</h3>
       <p class="r">Mechanical Engineer, R&amp;D</p>
-      <p style="margin:0 0 8px">Large-platform ROV, 2nd and 3rd generations: <b>3 units</b> built and deployed in field operations.</p>
+      <div class="proj">
+        <h4>Large-platform ROV, 2nd &amp; 3rd generations</h4>
+        <p class="ps"><b>3 units</b> built and deployed; PTZ thermal camera mechanism, gripper fix and full assembly.</p>
+        <details><summary>See more</summary>
       <ul>
         <li>Developed the full pan-tilt-zoom thermal camera mechanism, the drive system motor coupler and a wire management box over the cover, and assembled all the robots.</li>
         <li>Diagnosed a critical gripper mechanism failure and resolved it by replacing the screw rod with a lead screw, improving motion stability and reliability.</li>
@@ -357,6 +400,8 @@ body.down #ring{width:28px;height:28px;margin:-14px 0 0 -14px}
         <li>Upgraded the PTZ camera system with improved motors and precision bearings for smoother, more stable motion.</li>
         <li>Delivered end-user training on system operation and maintenance.</li>
       </ul>
+        </details>
+      </div>
     </div>
   </article>
 </div></section>
