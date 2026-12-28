@@ -258,14 +258,63 @@ dialog::backdrop{background:rgba(3,6,5,.6);-webkit-backdrop-filter:blur(10px);ba
 .rv{opacity:0;transform:translateY(40px);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.7,.2,1)}
 .rv.in{opacity:1;transform:none}
 @media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}.cue::after{animation:none}.statement p.big span{color:var(--ink)}}
+
+/* ===== Journey ===== */
+.journey{position:relative}
+.journey>section,.journey>div:not(#route){position:relative;z-index:1}
+#route{position:absolute;inset:0;z-index:0;pointer-events:none;overflow:visible}
+#route svg{position:absolute;left:0;top:0;overflow:visible}
+#route .track{fill:none;stroke:rgba(94,230,154,.16);stroke-width:2;stroke-dasharray:2 10;stroke-linecap:round}
+#route .trail{fill:none;stroke:url(#rg);stroke-width:3;stroke-linecap:round;filter:drop-shadow(0 0 6px rgba(94,230,154,.8))}
+#rover{position:absolute;left:0;top:0;width:18px;height:18px;margin:-9px 0 0 -9px;border-radius:50%;background:#d9ffe9;box-shadow:0 0 0 5px rgba(94,230,154,.25),0 0 24px 6px rgba(94,230,154,.7);z-index:2;pointer-events:none}
+.chap{position:relative;padding-top:clamp(110px,18vh,200px)}
+.chead{position:relative;display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(18px,3vw,36px);align-items:start}
+.stop{position:relative;z-index:2;width:clamp(58px,7vw,84px);aspect-ratio:1;border-radius:50%;display:grid;place-items:center;font:800 clamp(18px,2vw,24px) "Inter Tight",sans-serif;color:var(--mute);background:rgba(10,16,14,.9);border:2px solid rgba(94,230,154,.25);transition:all .5s cubic-bezier(.2,.7,.2,1)}
+.stop.reached{color:#04130a;background:linear-gradient(180deg,#86efac,#16a34a);border-color:#bbf7d0;box-shadow:0 0 0 8px rgba(94,230,154,.12),0 0 40px rgba(94,230,154,.55)}
+.chead .eyebrow{margin-bottom:12px}
+.lede{color:#c3d0ca;max-width:60ch;margin:22px 0 0;font-size:clamp(16px,1.4vw,18px)}
+.chead .ghost{top:-4vh;right:-6vw;z-index:-1}.chead .ghost.yr{right:-3vw}
+/* milestones */
+.miles{position:relative;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:56px 0 0;padding:0;list-style:none}
+.miles li{padding:20px 22px;border-radius:24px}
+.miles li:nth-child(even){transform:translateY(46px)}
+.miles time{display:inline-block;font:700 13px Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#04130a;background:linear-gradient(180deg,#86efac,#22c55e);padding:5px 11px;border-radius:999px;margin-bottom:10px}
+.miles b{display:block;font:700 18px/1.25 "Inter Tight",sans-serif;margin-bottom:4px}
+.miles span{color:var(--mute);font-size:15px}
+@media(max-width:760px){.miles{grid-template-columns:minmax(0,1fr);gap:12px}.miles li:nth-child(even){transform:none}}
+.summary{margin-top:44px;padding:26px 28px;border-radius:28px;max-width:860px}
+.summary h3{font-size:22px;margin-bottom:6px}
+.summary .r{color:var(--g);font-weight:600;margin:0 0 10px}
+.summary ul{margin:10px 0 0;padding-left:18px;color:#c3d0ca}
+.summary li{margin-bottom:7px}.summary li::marker{color:var(--g)}
+.summary b{color:var(--ink)}
+.chap .feat:first-of-type{margin-top:30px}
+.ws{margin-top:20px}
+.ws .cols .col:nth-child(2){margin-top:90px}
+/* HUD */
+#hud{position:fixed;z-index:45;left:50%;bottom:max(14px,env(safe-area-inset-bottom,0px));transform:translate(-50%,140%);display:flex;align-items:center;gap:12px;padding:8px 8px 8px 10px;border-radius:999px;width:min(460px,calc(100% - 24px));background:rgba(12,18,16,.72);border:1px solid rgba(255,255,255,.14);box-shadow:0 14px 40px rgba(0,0,0,.5);-webkit-backdrop-filter:blur(18px) saturate(160%);backdrop-filter:blur(18px) saturate(160%);transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+#hud.on{transform:translate(-50%,0)}
+#hud .n{flex:none;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font:800 15px "Inter Tight",sans-serif;color:#04130a;background:linear-gradient(180deg,#86efac,#16a34a)}
+#hud .t{flex:1;line-height:1.2}
+#hud .t b{display:block;font:700 15px "Inter Tight",sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#hud .t span{font-size:12.5px;color:var(--mute);white-space:nowrap}
+#hud .pg{height:3px;border-radius:3px;background:rgba(255,255,255,.12);margin-top:6px;overflow:hidden}
+#hud .pg i{display:block;height:100%;width:100%;transform-origin:0 50%;transform:scaleX(0);background:linear-gradient(90deg,#16a34a,#5ee69a)}
+#hud button{flex:none;height:40px;padding:0 16px;border-radius:999px;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.08);color:var(--ink);font:600 14px Inter,sans-serif;cursor:pointer}
+nav .links a.cur{background:rgba(94,230,154,.16);color:#fff}
+@media(max-width:700px){nav .links a:not(.cl){display:none}nav{justify-content:space-between;padding-left:18px}nav b{display:block}nav .links{margin-left:auto}}
+footer{padding-bottom:110px}
+.ch-next{padding-bottom:40px}
+.stats strong .cnt{display:inline;margin:0;font:inherit;color:inherit;max-width:none}
+#route .trail{opacity:.85}
 </style>
 </head>
 <body>
 <div id="bar" aria-hidden="true"></div>
-<nav id="nav" aria-label="Sections">
+<nav id="nav" aria-label="Chapters">
 <b>Nakib Hasan<i>.</i></b>
 <div class="links">
-<a href="#work">Work</a><a href="#experience">Experience</a><a href="#research">Research</a><a href="#certifications">Certifications</a><a href="#education">Education</a><a href="#contact">Contact</a><a class="cl" href="../">Classic site</a>
+<a href="#ch1" data-c="1">AUST</a><a href="#ch2" data-c="2">Spectrum</a><a href="#ch3" data-c="3">Cybernetics</a><a href="#ch4" data-c="4">Skills</a><a href="#ch5" data-c="5">Next</a><a href="#contact">Contact</a><a class="cl" href="../">Classic site</a>
 </div>
 </nav>
 
@@ -274,7 +323,7 @@ dialog::backdrop{background:rgba(3,6,5,.6);-webkit-backdrop-filter:blur(10px);ba
 <div class="scene" id="scene">
 <img class="bgimg" id="bgimg" src="../img/hero.jpg" alt="" fetchpriority="high">
 <div class="bigname" id="bigname" aria-hidden="true">NAKIB</div>
-<img class="fg" id="fg" src="img/hero-cut.webp" alt="Nakib Hasan seated on the steps at AUST in front of two white tracked ROVs he helped build">
+<img class="fg" id="fg" src="img/hero-cut.webp" alt="Nakib Hasan seated on the steps at AUST in front of two white tracked ROVs">
 </div>
 <div class="tint" id="tint"></div>
 <div class="shade"></div>
@@ -282,126 +331,121 @@ dialog::backdrop{background:rgba(3,6,5,.6);-webkit-backdrop-filter:blur(10px);ba
 <div>
 <p class="eyebrow">Mechanical Design Engineer</p>
 <h1>Md. Nakib Hasan</h1>
-<p class="role">Robots, drones and carbon fiber, from CAD to field-deployed hardware.</p>
+<p class="role">Prospective PhD researcher in robotics, additive manufacturing, materials and composites.</p>
 </div>
 <div class="cta">
-<a class="btn g" href="#work">See my work</a>
+<a class="btn g" href="#prologue">Start the journey ↓</a>
 <a class="btn" href="mailto:nakibhasan304@gmail.com">Email me</a>
 <a class="btn" href="http://www.linkedin.com/in/nakib-hasan5" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.75h4V21H3zM9.5 9.75h3.8v1.6h.06c.53-1 1.83-2.06 3.77-2.06 4.03 0 4.77 2.65 4.77 6.1V21h-4v-5.02c0-1.2-.02-2.74-1.67-2.74-1.67 0-1.93 1.3-1.93 2.65V21h-4z"/></svg>LinkedIn</a>
 </div>
 </div>
-<div class="cue" aria-hidden="true">Scroll</div>
+<div class="cue" aria-hidden="true">Scroll to begin</div>
 </div>
 </header>
 
-<main>
-<section class="statement" aria-label="About">
+<main class="journey" id="journey">
+<div id="route" aria-hidden="true"><svg id="rsvg"><defs><linearGradient id="rg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2dd4bf"/><stop offset=".5" stop-color="#5ee69a"/><stop offset="1" stop-color="#16a34a"/></linearGradient></defs><path class="track" id="track"/><path class="trail" id="trail"/></svg><div id="rover"></div></div>
+
+<section class="statement" id="prologue" aria-label="Prologue">
 <div class="orb" style="width:40vmax;height:40vmax;left:-12vmax;top:10%;background:rgba(34,197,94,.22)" data-speed=".25"></div>
 <div class="wrap">
-<p class="eyebrow">About</p>
-<p class="big" id="big">3+ years of R&amp;D taking robots, drones and precision mechanisms from <em>CAD</em> to field-deployed hardware: ROVs in active service, an AGV in production and an in-house carbon fiber lab. Now looking for a PhD in robotics, additive manufacturing, materials and composites.</p>
+<p class="eyebrow">Prologue</p>
+<p class="big" id="big">From a student rover team to robots in the field. This is how I went from <em>CAD</em> to carbon fiber to deployed hardware, one chapter at a time.</p>
 </div>
 <div class="fl a" data-speed="-.35"><img src="../img/life-1.jpg" alt="" loading="lazy"></div>
 <div class="fl b" data-speed=".2"><img src="../img/cf-3.jpg" alt="" loading="lazy"></div>
-<div class="fl c" data-speed="-.6"><img src="../img/surv-1.jpg" alt="" loading="lazy"></div>
+<div class="fl c" data-speed="-.6"><img src="../img/surv-2.jpg" alt="" loading="lazy"></div>
 </section>
 
-<div class="wrap stats" aria-label="Key figures">
+<div class="wrap stats" aria-label="The journey in numbers">
 <div class="glass rv"><strong><span class="cnt" data-to="92">92</span><em>%</em></strong><span>ROV carrier body weight cut, 30 kg to 2.5 kg</span></div>
 <div class="glass rv"><strong><span class="cnt" data-to="5">5</span></strong><span>ROV units built across two platforms</span></div>
-<div class="glass rv"><strong>CF<em>.</em></strong><span>In-house carbon fiber composites lab, built from scratch</span></div>
+<div class="glass rv"><strong><span class="cnt" data-to="6">6</span></strong><span>SOLIDWORKS certifications, up to CSWP</span></div>
 <div class="glass rv"><strong><span class="cnt" data-to="3">3</span><em>+</em></strong><span>years in robotics and UAV R&amp;D</span></div>
 </div>
 
-<div class="marq" aria-hidden="true">
-<div class="row" data-x="-.35"><span>Robotics</span><span>Carbon fiber</span><span>UAV structures</span><span>Mechanisms</span><span>Robotics</span><span>Carbon fiber</span><span>UAV structures</span><span>Mechanisms</span></div>
-<div class="row" data-x=".35" style="margin-left:-60%"><span>Design for manufacturing</span><span>FEA</span><span>Additive manufacturing</span><span>GD&amp;T</span><span>Design for manufacturing</span><span>FEA</span><span>Additive manufacturing</span><span>GD&amp;T</span></div>
+<!-- CHAPTER 1 -->
+<section class="chap" id="ch1" data-ch="1" data-title="The foundation" data-when="2019 – 2023 · AUST" aria-labelledby="c1h">
+<div class="wrap">
+<div class="chead"><div class="ghost yr" data-speed=".3" aria-hidden="true">2019</div><div class="stop" data-stop="1">01</div><div>
+<p class="eyebrow">Chapter 01 · June 2019 – Nov 2023 · Dhaka</p>
+<h2 class="h2" id="c1h">The foundation</h2>
+<p class="lede">B.Sc. in Mechanical Engineering at Ahsanullah University of Science and Technology (AUST), CGPA 3.32 / 4.00. Most of what I learned happened outside the classroom, on a Mars rover team and in design clubs.</p>
+</div></div>
 </div>
-
-<section id="work" aria-labelledby="workh">
-<div class="wrap workhead">
-<p class="eyebrow">Selected work</p>
-<h2 class="h2" id="workh">Built, tested,<br>deployed.</h2>
-<p>From CAD to carbon fiber to field testing. Open any project for the full photo set and my part in it.</p>
-</div>
-<div id="feats"></div>
-<div class="wrap more">
-<p class="eyebrow">More builds</p>
-<h2 class="h2" style="font-size:clamp(32px,5vw,64px)">Rigs, products and CAD studies</h2>
-<div class="cols" id="cols"></div>
+<div data-feats="rover"></div>
+<div class="wrap">
+<ol class="miles">
+<li class="glass rv"><time>May 2020</time><b>Joined AUST Mars Rover</b><span>Mechanical Designer on the university rover team, through July 2022.</span></li>
+<li class="glass rv"><time>Dec 2021</time><b>Top 5 Industrial Projects</b><span>University Award, Mujib-100 Industrial Exhibition, IC4IR.</span></li>
+<li class="glass rv"><time>Feb 2022</time><b>First SOLIDWORKS certifications</b><span>CSWA and SOLIDWORKS Additive Manufacturing Associate.</span></li>
+<li class="glass rv"><time>Mar 2022</time><b>Mechanical Section Lead, AUST Mars Rover</b><span>Leading development and supervision for URC 2022, USA. Also winner, AUST Mechanical Project Showcasing.</span></li>
+<li class="glass rv"><time>Jun 2022</time><b>Winner, Kambaii Bangabandhu Robotic Toolkit Design Competition</b><span>Cleanzy, a drain cleaning robot concept for Bangladesh (CRID Robotics Labs, USA). Also 1st Runner-Up, MINDSPARKS’22 project showcasing.</span></li>
+<li class="glass rv"><time>Aug 2022</time><b>Three more podiums</b><span>60% scholarship, ISCEA Ptak Prize; 1st Runner-Up, Innovate (IEOM AUST); 2nd Runner-Up, NACTAR Robotics Olympiad. Co-instructor, Introduction to SOLIDWORKS workshop.</span></li>
+<li class="glass rv"><time>Nov 2022</time><b>General Secretary, AUST Innovation and Design Club</b><span>Through May 2023, after leading the graphics team. Organizer of MINDSPARKS’22 and MECHCELLENCE 1.0.</span></li>
+<li class="glass rv"><time>Nov 2023</time><b>Graduated</b><span>Thesis: Effects of Chemical Treatments on the Tensile Properties of Kenaf Fiber. Also built a rough-terrain rocker-bogie robot that climbed 2–3 ft obstacles.</span></li>
+</ol>
 </div>
 </section>
 
-<section class="exp" id="experience" aria-labelledby="exph">
-<div class="ghost" style="top:4%;left:-4vw" data-speed=".3" aria-hidden="true">R&amp;D</div>
+<!-- CHAPTER 2 -->
+<section class="chap" id="ch2" data-ch="2" data-title="Robots in the field" data-when="2023 – 2024 · Spectrum" aria-labelledby="c2h" style="margin-top:60px">
 <div class="wrap">
-<p class="eyebrow">Experience</p>
-<h2 class="h2" id="exph">Where I've built</h2>
-
-<article class="job">
-<div class="side rv">
-<div class="when">2024 – now</div>
-<h3>Cybernetics Hi-Tech Solutions (Pvt.) Ltd.</h3>
-<p class="r">Mechanical Engineer, R&amp;D · Dhaka</p>
-</div>
-<div class="items">
-<div class="it glass rv"><h4>Man-Transportable ROV</h4><p>Designed the complete carrier and cut body weight by <b>92%</b> with carbon fiber; 2 units built.</p>
-<details><summary>Details</summary><ul>
-<li>Designed the carrier body and flipper system through iterative design and simulation, cutting body weight by <b>92% (30 kg → 2.5 kg)</b> and wheel weight by <b>50% (4 kg → 2 kg)</b>.</li>
-<li>Designed the complete carrier: drive system, flipper system, belt dynamic tensioning, flipper independence mechanism, drive motor mounting and a plug-and-play arm mounting interface.</li>
-<li>Developed the carbon fiber process for the covers and carrier body, ran production and assembled the robots: 2 units built, now in maneuverability testing ahead of delivery for field operations.</li>
-</ul></details></div>
-<div class="it glass rv"><h4>Automated Guided Vehicle (AGV)</h4><p>Led first-gen design to production; now <b>deployed in the RMG sector</b>.</p>
-<details><summary>Details</summary><ul><li>Led the first-generation design, manufacturing and assembly from concept to production; the AGV is now deployed in the RMG sector, improving operational efficiency and worker safety.</li></ul></details></div>
-<div class="it glass rv"><h4>Carbon Fiber Composite Lab &amp; Process Development</h4><p>Built an in-house carbon fiber composites lab <b>from scratch</b>.</p>
-<details><summary>Details</summary><ul><li>Built an in-house composite manufacturing lab from scratch, enabling end-to-end production of high-strength carbon fiber parts for robotics and removing dependence on external suppliers.</li></ul></details></div>
-<div class="it glass rv"><h4>UAV Programs: Surveillance, Fixed-Wing VTOL &amp; Heavy-Payload Drones</h4><p>Carbon fiber drone frames, a VTOL prototype with <b>stable transition flight</b>, and 30–100 kg payload sizing.</p>
-<details><summary>Details</summary><ul>
-<li>Designed and manufactured a carbon fiber frame for a loitering operation drone using in-house composite plate fabrication, reducing weight while keeping the rigidity needed for precision payloads.</li>
-<li>Performed aerodynamic and thrust calculations to size propulsion and structure for a hybrid VTOL/fixed-wing prototype that achieved stable transition flight.</li>
-<li>Built thrust–power–payload models for 30, 50 and 100 kg payload classes to optimize endurance and lift, driving propulsion and structural sizing decisions.</li>
-</ul></details></div>
-<div class="it glass rv"><h4>Product Design &amp; R&amp;D Infrastructure</h4><p>Energy meter enclosure, thrust-test rig and an automatic battery soldering station.</p>
-<details><summary>Details</summary><ul>
-<li>Designed a compact, ergonomic first-generation energy meter enclosure, selecting materials and process for cost-effective, high-volume production.</li>
-<li>Designed a drone motor thrust-testing rig for propulsion validation and an automatic battery soldering station that increased in-house battery pack assembly throughput.</li>
-</ul></details></div>
-</div>
-</article>
-
-<article class="job">
-<div class="side rv">
-<div class="when">2023 – 2024</div>
-<h3>Spectrum Engineering Consortium (Pvt.) Ltd.</h3>
-<p class="r">Mechanical Engineer, R&amp;D · Dhaka</p>
-</div>
-<div class="items">
-<div class="it glass rv"><h4>Large-platform ROV, 2nd &amp; 3rd generations</h4><p><b>3 units</b> built and deployed; PTZ thermal camera mechanism, gripper fix and full assembly.</p>
-<details><summary>Details</summary><ul>
+<div class="chead"><div class="ghost yr" data-speed=".3" aria-hidden="true">2023</div><div class="stop" data-stop="2">02</div><div>
+<p class="eyebrow">Chapter 02 · Nov 2023 – July 2024 · Dhaka</p>
+<h2 class="h2" id="c2h">Robots in the field</h2>
+<p class="lede">Mechanical Engineer, R&amp;D at Spectrum Engineering Consortium (Pvt.) Ltd. My first job put me on a large-platform ROV that went into active service.</p>
+</div></div>
+<div class="summary glass rv">
+<h3>What I did</h3>
+<ul>
 <li>Developed the full pan-tilt-zoom thermal camera mechanism, the drive system motor coupler and a wire management box over the cover, and assembled all the robots.</li>
 <li>Diagnosed a critical gripper mechanism failure and resolved it by replacing the screw rod with a lead screw, improving motion stability and reliability.</li>
 <li>Designed key mechanical components and supervised their manufacture across conventional and advanced processes.</li>
-<li>Upgraded the PTZ camera system with improved motors and precision bearings for smoother, more stable motion.</li>
 <li>Delivered end-user training on system operation and maintenance.</li>
-</ul></details></div>
+</ul>
 </div>
-</article>
+</div>
+<div data-feats="eod-lp,ptz"></div>
+</section>
+
+<!-- CHAPTER 3 -->
+<section class="chap" id="ch3" data-ch="3" data-title="Building from scratch" data-when="2024 – now · Cybernetics" aria-labelledby="c3h">
+<div class="wrap">
+<div class="chead"><div class="ghost yr" data-speed=".3" aria-hidden="true">2024</div><div class="stop" data-stop="3">03</div><div>
+<p class="eyebrow">Chapter 03 · July 2024 – present · Dhaka</p>
+<h2 class="h2" id="c3h">Building from scratch</h2>
+<p class="lede">Mechanical Engineer, R&amp;D at Cybernetics Hi-Tech Solutions (Pvt.) Ltd. Here I designed a man-transportable ROV, set up a carbon fiber lab from nothing and worked across drones, an AGV and lab equipment.</p>
+</div></div>
+<div class="summary glass rv">
+<h3>Highlights</h3>
+<ul>
+<li><b>Man-transportable ROV:</b> designed the complete carrier and cut body weight by 92% with carbon fiber; 2 units built.</li>
+<li><b>Automated guided vehicle (AGV):</b> led the first-generation design to production; now deployed in the RMG sector.</li>
+<li><b>Carbon fiber composite lab:</b> built an in-house lab from scratch, removing dependence on external suppliers.</li>
+<li><b>UAV programs:</b> carbon fiber drone frames, a fixed-wing VTOL prototype with stable transition flight, and 30–100 kg payload sizing.</li>
+<li><b>Product design and R&amp;D tools:</b> an energy meter enclosure, a thrust-test rig and an automatic battery soldering station.</li>
+</ul>
+</div>
+</div>
+<div data-feats="eod-mt,cf,cargo,surv"></div>
+<div class="wrap ws">
+<p class="eyebrow">In the workshop</p>
+<h3 class="h2" style="font-size:clamp(30px,4.6vw,58px)">Rigs, tools and products</h3>
+<div class="cols" data-tiles="rig,meter,solder"></div>
 </div>
 </section>
 
-<section class="research" id="research" aria-labelledby="rh">
-<div class="orb" style="width:36vmax;height:36vmax;right:-10vmax;top:0;background:rgba(20,184,166,.18)" data-speed=".3"></div>
+<!-- CHAPTER 4 -->
+<section class="chap certsec" id="ch4" data-ch="4" data-title="Skills along the way" data-when="2022 – 2026 · Certified" aria-labelledby="c4h">
 <div class="wrap">
-<p class="eyebrow">Research interests</p>
-<h2 class="h2" id="rh">What I want<br>to dig into</h2>
-<div class="ri">
-<article class="glass rv" data-speed="-.06"><div class="k">01</div><h3>Robotics</h3><p>Field robots and mobile manipulators: tracked drive systems, flipper and arm mechanisms, from design to deployed ROVs.</p></article>
-<article class="glass rv" data-speed=".06"><div class="k">02</div><h3>Additive manufacturing</h3><p>3D printing for functional parts and fast prototyping (FDM and SLA); SOLIDWORKS Additive Manufacturing certified.</p></article>
-<article class="glass rv" data-speed="-.06"><div class="k">03</div><h3>Materials</h3><p>How processing and treatment change material behavior, from my B.Sc. thesis on chemically treated kenaf fiber.</p></article>
-<article class="glass rv" data-speed=".06"><div class="k">04</div><h3>Composites</h3><p>Carbon fiber layup and process development for lightweight, high-stiffness robot and drone structures.</p></article>
-</div>
-
-<div class="skills" id="skills">
+<div class="chead"><div class="ghost" style="top:14vh;right:-6vw" data-speed="-.25" aria-hidden="true">CSWP</div><div class="stop" data-stop="4">04</div><div>
+<p class="eyebrow">Chapter 04 · Picked up along the way</p>
+<h2 class="h2" id="c4h">Skills along the way</h2>
+<p class="lede">Six SOLIDWORKS certifications from Dassault Systèmes between 2022 and 2026, and the tools I use every day.</p>
+</div></div>
+<div class="certs" id="certs"></div>
+<div class="skills">
 <div class="rv">
 <p class="sub">Core competencies</p>
 <div class="chips">
@@ -419,57 +463,40 @@ dialog::backdrop{background:rgba(3,6,5,.6);-webkit-backdrop-filter:blur(10px);ba
 </dl>
 </div>
 </div>
-</div>
-</section>
-
-<section class="certsec" id="certifications" aria-labelledby="ch">
-<div class="ghost" style="top:10%;right:-6vw" data-speed="-.25" aria-hidden="true">CSWP</div>
-<div class="wrap">
-<p class="eyebrow">Certifications</p>
-<h2 class="h2" id="ch">Certified in SOLIDWORKS</h2>
-<div class="certs" id="certs"></div>
-</div>
-</section>
-
-<section class="edu" id="education" aria-labelledby="eh">
-<div class="wrap">
-<p class="eyebrow">Education &amp; honors</p>
-<h2 class="h2" id="eh">AUST, B.Sc.<br>Mechanical</h2>
-<div class="grid2">
-<div class="card2 glass rv" data-speed="-.05">
-<h3>Ahsanullah University of Science and Technology</h3>
-<p class="r">B.Sc. in Mechanical Engineering · CGPA 3.32 / 4.00</p>
-<p style="margin:0 0 10px;color:var(--mute)">June 2019 – Nov 2023 · Dhaka, Bangladesh</p>
-<p style="margin:0"><b>Thesis:</b> Effects of Chemical Treatments on the Tensile Properties of Kenaf Fiber, investigating how chemical modification alters the surface structure of natural fibers.</p>
-<ul class="ap">
-<li><b>AUST Mars Rover, 4-wheel bar-differential rover</b>Led the mechanical and design section for a Mars rover entered in the University Rover Challenge (URC) 2022, USA.</li>
-<li><b>Rough-terrain robot with rocker-bogie and bar-differential</b>Built a rover that climbed 2–3 ft terrain obstacles using an angular bar-differential design.</li>
-<li><b>Cleanzy, drain cleaning robot</b>Concept design of an easy-to-build drain cleaning robot for Bangladesh; winner of the Kambaii Robotic Toolkit Design Competition, CRID Robotics Labs, USA.</li>
-</ul>
-</div>
-<div class="rv" data-speed=".05">
-<div class="card2 glass"><p class="sub">Honors &amp; awards</p><ul class="aw" id="awards"></ul></div>
-<div class="card2 glass" style="margin-top:16px"><p class="sub">Leadership &amp; activities</p>
-<ul class="ap" style="margin-top:0">
-<li style="border-top:0"><b>General Secretary, AUST Innovation and Design Club</b>Nov 2022 – May 2023; Graphics Team Lead, Jun 2022 – May 2023</li>
-<li><b>Mechanical Section Lead, AUST Mars Rover</b>Mar – Jul 2022; Mechanical Designer, May 2020 – Jul 2022</li>
-<li><b>Organizer</b>MINDSPARKS’22 (Jun 2022) and MECHCELLENCE 1.0 (Feb 2023)</li>
-<li><b>Co-Instructor, Introduction to SOLIDWORKS workshop</b>AUST Mechanical Society (Aug 2022)</li>
-</ul></div>
-</div>
+<div class="ws" style="margin-top:80px">
+<p class="eyebrow">Side quests</p>
+<h3 class="h2" style="font-size:clamp(30px,4.6vw,58px)">CAD for fun</h3>
+<div class="cols" data-tiles="jeep,misc"></div>
 </div>
 </div>
 </section>
 
-<section class="gal" aria-labelledby="gh">
+<!-- CHAPTER 5 -->
+<section class="chap ch-next" id="ch5" data-ch="5" data-title="The next chapter" data-when="Next · PhD research" aria-labelledby="c5h">
+<div class="orb" style="width:36vmax;height:36vmax;right:-10vmax;top:0;background:rgba(20,184,166,.18)" data-speed=".3"></div>
 <div class="wrap">
-<p class="eyebrow">Gallery</p>
-<h2 class="h2" id="gh">On the bench<br>and in the field</h2>
+<div class="chead"><div class="stop" data-stop="5">05</div><div>
+<p class="eyebrow">Chapter 05 · What comes next</p>
+<h2 class="h2" id="c5h">The next chapter</h2>
+<p class="lede">I am looking for a PhD position where I can turn this hands-on work into research. These are the questions I want to dig into.</p>
+</div></div>
+<div class="ri">
+<article class="glass rv" data-speed="-.06"><div class="k">01</div><h3>Robotics</h3><p>Field robots and mobile manipulators: tracked drive systems, flipper and arm mechanisms, from design to deployed ROVs.</p></article>
+<article class="glass rv" data-speed=".06"><div class="k">02</div><h3>Additive manufacturing</h3><p>3D printing for functional parts and fast prototyping (FDM and SLA); SOLIDWORKS Additive Manufacturing certified.</p></article>
+<article class="glass rv" data-speed="-.06"><div class="k">03</div><h3>Materials</h3><p>How processing and treatment change material behavior, from my B.Sc. thesis on chemically treated kenaf fiber.</p></article>
+<article class="glass rv" data-speed=".06"><div class="k">04</div><h3>Composites</h3><p>Carbon fiber layup and process development for lightweight, high-stiffness robot and drone structures.</p></article>
+</div>
+</div>
+<div class="gal" aria-labelledby="gh" style="padding-bottom:60px">
+<div class="wrap">
+<p class="eyebrow">Snapshots from the road</p>
+<h3 class="h2" id="gh" style="font-size:clamp(30px,4.6vw,58px)">On the bench and in the field</h3>
 <div class="galgrid">
 <figure data-speed="-.12"><img src="../img/life-1.jpg" alt="Assembling a tracked robot chassis on the workbench" loading="lazy"></figure>
 <figure data-speed=".1"><img src="../img/life-2.jpg" alt="Laying up carbon fiber parts in the composite lab" loading="lazy"></figure>
 <figure data-speed="-.2"><img src="../img/life-3.jpg" alt="Field testing a fixed-wing VTOL drone" loading="lazy"></figure>
 <figure data-speed=".05"><img src="../img/life-4.jpg" alt="Standing beside the large-platform ROV" loading="lazy"></figure>
+</div>
 </div>
 </div>
 </section>
@@ -479,7 +506,7 @@ dialog::backdrop{background:rgba(3,6,5,.6);-webkit-backdrop-filter:blur(10px);ba
 <div class="orb" style="width:50vmax;height:50vmax;left:20%;bottom:-30vmax;background:rgba(22,163,74,.3)" data-speed="-.2"></div>
 <div class="wrap" style="position:relative">
 <p class="eyebrow">Contact</p>
-<h2 class="hello" data-x=".12">Let's build<br><em>something.</em></h2>
+<h2 class="hello" data-x=".12">Write the next<br><em>chapter.</em></h2>
 <p>I am looking for PhD positions and research collaborations in robotics, additive manufacturing, materials and composites. Email or LinkedIn is the quickest way to reach me.</p>
 <div class="contact">
 <a class="glass" href="mailto:nakibhasan304@gmail.com"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1zm9 7.2L4 7.4V17h16V7.4zM5.2 7 12 11l6.8-4z"/></svg><span><small>Email</small><strong>nakibhasan304@gmail.com</strong></span></a>
@@ -488,6 +515,8 @@ dialog::backdrop{background:rgba(3,6,5,.6);-webkit-backdrop-filter:blur(10px);ba
 <div class="fine"><span>© 2026 Md. Nakib Hasan · Dhaka, Bangladesh</span><a href="../">View the classic site</a></div>
 </div>
 </footer>
+
+<div id="hud" aria-live="polite"><div class="n" id="hn">01</div><div class="t"><b id="ht">The foundation</b><span id="hw"></span><div class="pg"><i id="hp"></i></div></div><button type="button" id="hb">Next ↓</button></div>
 
 <dialog id="dlg" aria-labelledby="dt">
 <div class="dhead"><div><small id="dc"></small><h3 id="dt"></h3></div><button class="x" id="dx" aria-label="Close">×</button></div>
@@ -502,95 +531,82 @@ dialog::backdrop{background:rgba(3,6,5,.6);-webkit-backdrop-filter:blur(10px);ba
 
 <script>
 {
-const P=[
-{id:'eod-mt',f:1,k:[['92%','body weight cut'],['2','units built']],r:['Designed the complete carrier: drive system, flipper system, belt dynamic tensioning system, flipper independence mechanism and drive motor mounting.','Designed the plug-and-play arm mounting interface.','Developed the carbon fiber process for the covers and carrier body, and ran their production.','Assembled all the parts into the finished robots.'],n:5,c:'Robotics · Cybernetics',t:'Man-transportable ROV',s:'Carrier body and flipper design that cut body weight by 92%.',
+const P={
+'eod-mt':{tag:'ROV',pip:3,k:[['92%','body weight cut'],['2','units built']],r:['Designed the complete carrier: drive system, flipper system, belt dynamic tensioning system, flipper independence mechanism and drive motor mounting.','Designed the plug-and-play arm mounting interface.','Developed the carbon fiber process for the covers and carrier body, and ran their production.','Assembled all the parts into the finished robots.'],n:5,c:'Robotics · Cybernetics',t:'Man-transportable ROV',s:'Carrier body and flipper design that cut body weight by 92% (30 kg → 2.5 kg).',
 d:['Designed the carrier body and flipper system through iterative design and simulation, cutting body weight by 92% (30 kg → 2.5 kg) and wheel weight by 50% (4 kg → 2 kg).','Built and assembled 2 units, now in maneuverability testing ahead of delivery for field operations.']},
-{id:'eod-lp',f:1,k:[['3','units deployed'],['2','generations']],r:['Improved the gripper system.','Developed the full pan-tilt-zoom thermal camera mechanism.','Designed the drive system motor coupler and the wire management box over the cover.','Assembled all the robots.'],n:5,c:'Robotics · Spectrum Engineering',t:'Large-platform ROV',s:'2nd and 3rd generation ROV; 3 units built and deployed in the field.',
+'eod-lp':{tag:'ROV',pip:5,k:[['3','units deployed'],['2','generations']],r:['Improved the gripper system.','Developed the full pan-tilt-zoom thermal camera mechanism.','Designed the drive system motor coupler and the wire management box over the cover.','Assembled all the robots.'],n:5,c:'Robotics · Spectrum Engineering',t:'Large-platform ROV',s:'2nd and 3rd generation ROV; 3 units built and deployed in the field.',
 d:['3 units of the 2nd and 3rd generation built and deployed in field operations.','Diagnosed a critical gripper mechanism failure and resolved it by replacing the screw rod with a lead screw, improving motion stability and reliability.','Designed key mechanical components and supervised their manufacture across conventional and advanced processes.','Delivered end-user training on system operation and maintenance.']},
-{id:'cf',f:1,k:[['0','outside suppliers'],['1','lab from scratch']],r:['Set up a full carbon fiber composites lab from scratch.','Developed the layup process used for robot and drone parts.'],n:6,c:'Manufacturing · Cybernetics',t:'Carbon fiber composite manufacturing',s:'In-house composite lab built from scratch for robot and drone parts.',
-d:['Built an in-house composite manufacturing lab from scratch, enabling end-to-end production of high-strength carbon fiber parts for robotics and removing dependence on external suppliers.','Carbon fiber layup for plates, tubes and robotic parts.']},
-{id:'cargo',f:1,k:[['100 kg','top payload class'],['3','payload classes']],r:['Calculated thrust and power requirements and selected the motors and batteries.','Optimized weight across payload classes.'],n:6,c:'UAV · Cybernetics',t:'Heavy-payload cargo drone',s:'Thrust–power–payload models for 30, 50 and 100 kg payload classes.',
-d:['Built thrust–power–payload models for 30, 50 and 100 kg payload classes to optimize endurance and lift, driving propulsion and structural sizing decisions.']},
-{id:'surv',f:1,r:['Calculated and selected motors and battery sizing for a lightweight build.','Made the carbon fiber mounts and body.','Developed a VTOL prototype.'],n:6,c:'UAV · Cybernetics',t:'Lightweight multirotor drone',s:'Carbon fiber frame made from in-house composite plate.',
-d:['Designed and manufactured a carbon fiber frame for a loitering operation drone using in-house composite plate fabrication, reducing weight while keeping the rigidity needed for precision payloads.']},
-{id:'rover',f:1,k:[['URC','2022, USA'],['4','wheel bar-differential']],n:6,c:'Academic · AUST',t:'AUST Mars Rover',s:'4-wheel bar-differential rover for URC 2022, USA.',
-d:['Led the mechanical and design section for the design, analysis and manufacture of a Mars rover entered in the University Rover Challenge (URC) 2022, USA.','Mechanical Section Lead (Mar – Jul 2022); Mechanical Designer (May 2020 – Jul 2022).']},
-{id:'ptz',r:['Developed the full pan-tilt-zoom thermal camera mechanism for the large-platform ROV.'],n:4,c:'Robotics · Spectrum',t:'Pan-tilt-zoom thermal camera',s:'PTZ camera upgrade with improved motors and precision bearings.',
+'ptz':{tag:'PTZ',pip:1,r:['Developed the full pan-tilt-zoom thermal camera mechanism for the large-platform ROV.'],n:4,c:'Robotics · Spectrum Engineering',t:'Pan-tilt-zoom thermal camera',s:'PTZ camera upgrade with improved motors and precision bearings.',
 d:['Upgraded the PTZ camera system with improved motors and precision bearings for smoother, more stable motion.']},
-{id:'rig',r:['Designed the rig as an in-house lab instrument for propulsion testing.'],n:2,c:'Test equipment',t:'Drone motor testing rig',s:'Thrust-testing rig for propulsion validation.',
+'cf':{tag:'CF',pip:6,r:['Set up a full carbon fiber composites lab from scratch.','Developed the layup process used for robot and drone parts.'],n:6,c:'Manufacturing · Cybernetics',t:'Carbon fiber composite manufacturing',s:'In-house composite lab built from scratch for robot and drone parts.',
+d:['Built an in-house composite manufacturing lab from scratch, enabling end-to-end production of high-strength carbon fiber parts for robotics and removing dependence on external suppliers.','Carbon fiber layup for plates, tubes and robotic parts.']},
+'cargo':{tag:'UAV',pip:5,k:[['100 kg','top payload class'],['3','payload classes']],r:['Calculated thrust and power requirements and selected the motors and batteries.','Optimized weight across payload classes.'],n:6,c:'UAV · Cybernetics',t:'Heavy-payload cargo drone',s:'Thrust–power–payload models for 30, 50 and 100 kg payload classes.',
+d:['Built thrust–power–payload models for 30, 50 and 100 kg payload classes to optimize endurance and lift, driving propulsion and structural sizing decisions.']},
+'surv':{tag:'UAV',pip:5,r:['Calculated and selected motors and battery sizing for a lightweight build.','Made the carbon fiber mounts and body.','Developed a VTOL prototype.'],n:6,c:'UAV · Cybernetics',t:'Lightweight multirotor drone',s:'Carbon fiber frame made from in-house composite plate.',
+d:['Designed and manufactured a carbon fiber frame for a loitering operation drone using in-house composite plate fabrication, reducing weight while keeping the rigidity needed for precision payloads.']},
+'rover':{tag:'URC',pip:2,k:[['URC','2022, USA'],['4','wheel bar-differential']],n:6,c:'Academic · AUST',t:'AUST Mars Rover',s:'4-wheel bar-differential rover for the University Rover Challenge (URC) 2022, USA.',
+d:['Led the mechanical and design section for the design, analysis and manufacture of a Mars rover entered in the University Rover Challenge (URC) 2022, USA.','Mechanical Section Lead (Mar – Jul 2022); Mechanical Designer (May 2020 – Jul 2022).']},
+'rig':{r:['Designed the rig as an in-house lab instrument for propulsion testing.'],n:2,c:'Test equipment',t:'Drone motor testing rig',s:'Thrust-testing rig for propulsion validation.',
 d:['Designed a drone motor thrust-testing rig for propulsion validation.']},
-{id:'meter',r:['Designed and developed the first-generation enclosure prototype.'],n:2,c:'Product design',t:'Energy meter enclosure',s:'Compact, ergonomic first-gen enclosure for volume production.',
+'meter':{r:['Designed and developed the first-generation enclosure prototype.'],n:2,c:'Product design',t:'Energy meter enclosure',s:'Compact, ergonomic first-gen enclosure for volume production.',
 d:['Designed a compact, ergonomic first-generation energy meter enclosure, selecting materials and process for cost-effective, high-volume production.']},
-{id:'solder',r:['Designed and manufactured the station as an in-house lab instrument.'],n:2,c:'Automation',t:'Automatic soldering station',s:'Raised in-house battery pack assembly throughput.',
+'solder':{r:['Designed and manufactured the station as an in-house lab instrument.'],n:2,c:'Automation',t:'Automatic soldering station',s:'Raised in-house battery pack assembly throughput.',
 d:['Designed an automatic battery soldering station that increased in-house battery pack assembly throughput.']},
-{id:'jeep',n:6,c:'CAD modeling',t:'Jumbo battle jeep',s:'Detailed vehicle body and weapon concept modeled in SOLIDWORKS.',
+'jeep':{n:6,c:'CAD modeling',t:'Jumbo battle jeep',s:'Detailed vehicle body and weapon concept modeled in SOLIDWORKS.',
 d:['A detailed vehicle concept model built in SOLIDWORKS, from body panels to wheels.']},
-{id:'misc',n:6,c:'CAD modeling',t:'Product and surface modeling',s:'Bottle, watch, chair, hammer and other rendered studies.',
+'misc':{n:6,c:'CAD modeling',t:'Product and surface modeling',s:'Bottle, watch, chair, hammer and other rendered studies.',
 d:['Rendered product and surface modeling studies, including a bottle, a wristwatch, a chair and a hammer.']},
-];
+};
 const C=[
-['cswp','SOLIDWORKS CAD Design Professional (CSWP)','Dec 2024','C-GA8YJUNP4B'],
-['wd','CSWPA – Weldments (CSWP-WD)','Dec 2026','C-VL5G9JZ3UY'],
-['dt','CSWPA – Drawing Tools (CSWP-DT)','Dec 2026','C-E39A2YMSKH'],
-['sm','CSWPA – Sheet Metal (CSWP-SM)','Dec 2025','C-Z3LVAU8M49'],
 ['cswa','SOLIDWORKS CAD Design Associate (CSWA)','Feb 2022','C-83RQHBVMDW'],
 ['am','SOLIDWORKS Additive Manufacturing Associate','Feb 2022','C-Y86MKLDXQU'],
-];
-const A=[
-['Winner','Kambaii Bangabandhu Robotic Toolkit Design Competition, CRID Robotics Labs, USA','Jun 2022'],
-['Winner','60% Scholarship, ISCEA Ptak Prize Global Supply Chain Case Competition','Aug 2022'],
-['Winner','AUST Mechanical Project Showcasing','Mar 2022'],
-['1st Runner-Up','Innovate, IEOM Society AUST Student Chapter','Aug 2022'],
-['1st Runner-Up','Project Showcasing, MINDSPARKS’22','Jun 2022'],
-['2nd Runner-Up','NACTAR Robotics Olympiad 2022, Project Showcasing (Senior)','Aug 2022'],
-['Top 5 Industrial Projects','University Award, Mujib-100 Industrial Exhibition, IC4IR','Dec 2021'],
+['cswp','SOLIDWORKS CAD Design Professional (CSWP)','Dec 2024','C-GA8YJUNP4B'],
+['sm','CSWPA – Sheet Metal (CSWP-SM)','Dec 2025','C-Z3LVAU8M49'],
+['wd','CSWPA – Weldments (CSWP-WD)','Dec 2026','C-VL5G9JZ3UY'],
+['dt','CSWPA – Drawing Tools (CSWP-DT)','Dec 2026','C-E39A2YMSKH'],
 ];
 const $=i=>document.getElementById(i);
 const img=(id,k)=>`../img/${id}-${k}.jpg`;
+const RM=matchMedia('(prefers-reduced-motion:reduce)').matches,NARROW=matchMedia('(max-width:860px)').matches;
 
-/* featured scenes */
+/* featured scenes, numbered in the order you meet them */
 let fi=0;
-$('feats').innerHTML=P.map((p,i)=>{if(!p.f)return'';const r=fi%2?' r':'';fi++;
+document.querySelectorAll('[data-feats]').forEach(box=>{box.innerHTML=box.dataset.feats.split(',').map(id=>{const p=P[id],r=fi%2?' r':'';fi++;
 const pts=(p.r||p.d).slice(0,3).map(x=>`<li>${x}</li>`).join('');
 const kpi=p.k?`<div class="kpi">${p.k.map(x=>`<div><b>${x[0]}</b><span>${x[1]}</span></div>`).join('')}</div>`:'';
-return `<article class="feat${r}" aria-labelledby="ft${i}">
-<div class="frame"><img src="${img(p.id,1)}" alt="" loading="lazy" data-speed="-.14"></div>
-<div class="num" data-speed=".35" aria-hidden="true">${String(fi).padStart(2,'0')}</div>
-<div class="pip" data-speed="-.2"><img src="${img(p.id,2)}" alt="" loading="lazy"></div>
-<div class="wrap"><div class="info glass" data-speed=".12">
-<small>${p.c}</small><h3 id="ft${i}">${p.t}</h3><p>${p.s}</p>${kpi}<ul>${pts}</ul>
-<button class="btn g" data-i="${i}" aria-haspopup="dialog">View ${p.n} photos ›</button>
-</div></div></article>`}).join('');
+return `<article class="feat${r}" aria-labelledby="ft-${id}">
+<div class="frame"><img src="${img(id,1)}" alt="" loading="lazy" data-speed="-.14"></div>
+<div class="num" data-speed=".3" aria-hidden="true">${p.tag}</div>
+<div class="pip" data-speed="-.12"><img src="${img(id,p.pip||2)}" alt="" loading="lazy"></div>
+<div class="wrap"><div class="info glass" data-speed=".1">
+<small>${p.c}</small><h3 id="ft-${id}">${p.t}</h3><p>${p.s}</p>${kpi}<ul>${pts}</ul>
+<button class="btn g" data-p="${id}" aria-haspopup="dialog">View ${p.n} photos ›</button>
+</div></div></article>`}).join('')});
 
-/* depth columns */
-const rest=P.map((p,i)=>[p,i]).filter(([p])=>!p.f);
-const cols=[[],[],[]];rest.forEach((x,j)=>cols[j%3].push(x));
+/* tiles in depth columns */
+document.querySelectorAll('[data-tiles]').forEach(box=>{const ids=box.dataset.tiles.split(','),nc=NARROW?2:3,cols=[...Array(nc)].map(()=>[]);ids.forEach((id,j)=>cols[j%nc].push(id));
 const sp=['-.08','.1','-.16'];
-$('cols').innerHTML=cols.map((c,ci)=>`<div class="col" data-speed="${sp[ci]}">${c.map(([p,i])=>`<button class="tile" data-i="${i}" aria-haspopup="dialog"><div class="im"><img src="${img(p.id,1)}" alt="" loading="lazy"></div><div class="cap"><small>${p.c}</small><h3>${p.t}</h3><p>${p.s}</p></div></button>`).join('')}</div>`).join('');
-/* on 2-column phones, move the third column's tiles into the first two */
-if(matchMedia('(max-width:860px)').matches){const cs=$('cols').children;[...cs[2].children].forEach((t,j)=>cs[j%2].appendChild(t))}
+box.innerHTML=cols.filter(c=>c.length).map((c,ci)=>`<div class="col" data-speed="${sp[ci]}">${c.map(id=>{const p=P[id];return `<button class="tile" data-p="${id}" aria-haspopup="dialog"><div class="im"><img src="${img(id,1)}" alt="" loading="lazy"></div><div class="cap"><small>${p.c}</small><h3>${p.t}</h3><p>${p.s}</p></div></button>`}).join('')}</div>`).join('')});
 
 $('certs').innerHTML=C.map((c,j)=>`<div class="cert glass rv" data-speed="${[-.06,.04,-.1][j%3]}"><img src="../img/badge-${c[0]}.png" alt="${c[1]} badge" loading="lazy"><div><b>${c[1]}</b><span>Dassault Systèmes · ${c[2]} · ID ${c[3]}</span></div></div>`).join('');
-$('awards').innerHTML=A.map(a=>`<li><span><b>${a[0]}</b>, ${a[1]}</span><time>${a[2]}</time></li>`).join('');
 
-/* statement words light up */
+/* prologue words light up */
 const big=$('big');
 big.innerHTML=big.innerHTML.split(/(<em>.*?<\/em>|\s+)/).map(w=>!w.trim()?w:w.startsWith('<em>')?w:`<span>${w}</span>`).join('');
 const words=[...big.querySelectorAll('span')];
 
-/* dialog */
+/* gallery dialog */
 const dlg=$('dlg'),sl=$('slides'),th=$('th');let cur=0,cnt=0;
-const RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const mark=()=>th.querySelectorAll('button').forEach((b,j)=>b.setAttribute('aria-current',j===cur));
 const go=k=>{cur=Math.max(0,Math.min(cnt-1,k));mark();sl.scrollTo({left:sl.clientWidth*cur,behavior:RM?'auto':'smooth'})};
-function open(i){const p=P[i];cnt=p.n;cur=0;$('dc').textContent=p.c;$('dt').textContent=p.t;
-const im=[...Array(p.n)].map((_,j)=>img(p.id,j+1));
+function open(id){const p=P[id];cnt=p.n;cur=0;$('dc').textContent=p.c;$('dt').textContent=p.t;
+const im=[...Array(p.n)].map((_,j)=>img(id,j+1));
 sl.innerHTML=im.map((s,j)=>`<img src="${s}" alt="${p.t}, image ${j+1} of ${p.n}">`).join('');
 th.innerHTML=im.map((s,j)=>`<button data-j="${j}" aria-label="Show image ${j+1}"><img src="${s}" alt=""></button>`).join('');
 $('db').innerHTML=(p.r?'<h4 class="dh">My contribution</h4><ul>'+p.r.map(x=>`<li>${x}</li>`).join('')+'</ul><h4 class="dh">Outcome</h4>':'')+'<ul>'+p.d.map(x=>`<li>${x}</li>`).join('')+'</ul>';
 dlg.showModal();sl.scrollLeft=0;mark();
-try{window.goatcounter?.count?.({path:'parallax-project-'+p.id,title:p.t,event:true})}catch(_){}}
-document.addEventListener('click',e=>{const b=e.target.closest('[data-i]');if(b&&!dlg.contains(b))open(+b.dataset.i)});
+try{window.goatcounter?.count?.({path:'parallax-project-'+id,title:p.t,event:true})}catch(_){}}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-p]');if(b)open(b.dataset.p)});
 $('dx').onclick=()=>dlg.close();
 dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
 $('pv').onclick=()=>go(cur-1);$('nx').onclick=()=>go(cur+1);
@@ -603,41 +619,82 @@ const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.targ
 const c=e.target.querySelector('.cnt');if(c&&!RM){const to=+c.dataset.to,t0=performance.now();const f=t=>{const k=Math.min(1,(t-t0)/1400);c.textContent=Math.round(to*(1-Math.pow(1-k,3)));if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)}}}),{rootMargin:'0px 0px -8% 0px'});
 document.querySelectorAll('.rv').forEach(el=>io.observe(el));
 
+/* ---------- the route: a path drawn through every chapter stop ---------- */
+const J=$('journey'),svg=$('rsvg'),track=$('track'),trail=$('trail'),rover=$('rover');
+const stops=[...document.querySelectorAll('.stop')];
+let total=0,samples=[],stopLen=[];
+function buildRoute(){
+const jr=J.getBoundingClientRect(),W=J.clientWidth,H=J.scrollHeight,top=jr.top+scrollY;
+svg.setAttribute('width',W);svg.setAttribute('height',H);
+const pts=[[0,0]];
+stops.forEach(s=>{const r=s.getBoundingClientRect();pts.push([r.left+r.width/2-jr.left,r.top+scrollY-top+r.height/2])});
+pts[0][0]=pts[1][0];pts.push([W/2,H]);
+const swing=NARROW?-30:W*.5;
+let d=`M${pts[0][0]},${pts[0][1]}`;
+for(let i=1;i<pts.length;i++){const [ax,ay]=pts[i-1],[bx,by]=pts[i],dy=by-ay;
+/* swing out to the right between stops, so the route winds past the work */
+const sx=Math.max(10,Math.min(W-12,Math.max(ax,bx)+swing));
+d+=` C${i===1?ax:sx},${ay+dy*.35} ${i===pts.length-1?bx:sx},${ay+dy*.65} ${bx},${by}`}
+track.setAttribute('d',d);trail.setAttribute('d',d);
+total=trail.getTotalLength();trail.style.strokeDasharray=total;
+samples=[];for(let l=0;l<=total;l+=12){const p=trail.getPointAtLength(l);samples.push([l,p.y,p.x])}
+stopLen=pts.slice(1,-1).map(([x,y])=>lenAtY(y));
+J._top=top;tick();
+}
+function lenAtY(y){let lo=0,hi=samples.length-1;if(!hi)return 0;
+while(lo<hi){const m=(lo+hi)>>1;if(samples[m][1]<y)lo=m+1;else hi=m}
+return samples[lo][0]}
+
+/* ---------- HUD + nav ---------- */
+const chaps=[...document.querySelectorAll('.chap')],hud=$('hud'),hn=$('hn'),ht=$('ht'),hw=$('hw'),hp=$('hp'),hb=$('hb');
+const navA=[...document.querySelectorAll('nav .links a[data-c]')];
+let curCh=-1;
+hb.onclick=()=>{const nx=chaps[curCh+1];(nx||$('contact')).scrollIntoView({behavior:RM?'auto':'smooth'})};
+
 /* ---------- parallax engine ---------- */
 const nav=$('nav'),bar=$('bar'),hero=document.querySelector('.hero'),scene=$('scene'),bn=$('bigname'),fg=$('fg'),tint=$('tint'),copy=$('copy');
 const S=[...document.querySelectorAll('[data-speed]')].map(el=>({el,s:+el.dataset.speed,host:el.parentElement}));
 const X=[...document.querySelectorAll('[data-x]')].map(el=>({el,s:+el.dataset.x}));
-let vh=innerHeight,k=1,px=0,py=0,mx=0,my=0;
-const fit=()=>{vh=innerHeight;k=innerWidth<760?.6:1};addEventListener('resize',()=>{fit();tick()});fit();
+let vh=innerHeight,k=1,mx=0,my=0;
+const fit=()=>{vh=innerHeight;k=innerWidth<760?.55:1};fit();
 function tick(){
 const y=scrollY;
 nav.classList.toggle('solid',y>vh*.6);
 const h=document.documentElement.scrollHeight-vh;bar.style.transform=`scaleX(${h>0?y/h:0})`;
-if(RM)return;
-/* hero: photo + cut-out move together, the name slides up behind you */
-const hh=hero.offsetHeight-vh,p=Math.max(0,Math.min(1,y/hh));
-if(y<hero.offsetHeight){
+/* route progress follows a point a bit below the middle of the screen */
+if(total){const ly=y+vh*.6-J._top;const L=Math.max(0,Math.min(total,lenAtY(ly)));
+trail.style.strokeDashoffset=total-L;const p=trail.getPointAtLength(L);rover.style.transform=`translate3d(${p.x}px,${p.y}px,0)`;rover.style.opacity=ly>0&&ly<J.scrollHeight?1:0;
+stops.forEach((s,i)=>s.classList.toggle('reached',L>=stopLen[i]-2))}
+/* current chapter */
+let c=-1;chaps.forEach((ch,i)=>{if(ch.getBoundingClientRect().top<vh*.6)c=i});
+const ft=$('contact').getBoundingClientRect().top;
+hud.classList.toggle('on',c>=0&&ft>vh*.5);
+if(c!==curCh){curCh=c;if(c>=0){const ch=chaps[c];hn.textContent=String(c+1).padStart(2,'0');ht.textContent=ch.dataset.title;hw.textContent=ch.dataset.when;hb.textContent=c<chaps.length-1?'Next ↓':'Contact ↓'}
+navA.forEach((a,i)=>a.classList.toggle('cur',i===c))}
+if(c>=0){const r=chaps[c].getBoundingClientRect();hp.style.transform=`scaleX(${Math.max(0,Math.min(1,(vh*.6-r.top)/r.height)).toFixed(3)})`}
+if(RM){words.forEach(w=>w.classList.add('on'));return}
+/* hero: photo and cut-out move together, the name rises from behind */
+if(y<hero.offsetHeight){const hh=hero.offsetHeight-vh,p=Math.max(0,Math.min(1,y/hh));
 scene.style.transform=`translate3d(${mx*-12}px,${my*-8}px,0) scale(${1+p*.14})`;
 bn.style.transform=`translate3d(${mx*22}px,${(.04-p*.5)*vh+my*10}px,0) scale(${1-p*.12})`;
 fg.style.transform=`translate3d(${mx*10}px,${my*6}px,0)`;
 tint.style.opacity=(p*.75).toFixed(3);
-copy.style.opacity=Math.max(0,1-p*2.2).toFixed(3);copy.style.transform=`translate3d(0,${-p*80}px,0)`;
-}
-/* generic depth layers */
+copy.style.opacity=Math.max(0,1-p*2.2).toFixed(3);copy.style.transform=`translate3d(0,${-p*80}px,0)`}
 for(const o of S){const r=o.host.getBoundingClientRect();if(r.bottom<-vh*.5||r.top>vh*1.5)continue;
 const d=(r.top+r.height/2)-vh/2;o.el.style.transform=`translate3d(0,${(d*o.s*k).toFixed(1)}px,0)`}
 for(const o of X){const r=o.el.getBoundingClientRect();if(r.bottom<-200||r.top>vh+200)continue;o.el.style.transform=`translate3d(${((r.top-vh/2)*o.s).toFixed(1)}px,0,0)`}
-/* statement words */
-const br=big.getBoundingClientRect(),q=(vh*.85-br.top)/(br.height+vh*.25);const n=Math.round(q*words.length);
+const br=big.getBoundingClientRect(),q=(vh*.85-br.top)/(br.height+vh*.25),n=Math.round(q*words.length);
 words.forEach((w,j)=>w.classList.toggle('on',j<n));
 }
 let queued=false;const req=()=>{if(!queued){queued=true;requestAnimationFrame(()=>{queued=false;tick()})}};
 addEventListener('scroll',req,{passive:true});
-/* pointer depth on the hero (mouse only) */
+let rt;const rebuild=()=>{clearTimeout(rt);rt=setTimeout(()=>{fit();buildRoute()},120)};
+addEventListener('resize',rebuild);
+new ResizeObserver(rebuild).observe(J);
 if(!RM&&matchMedia('(hover:hover) and (pointer:fine)').matches){
 let tx=0,ty=0,run=false;const ease=()=>{mx+=(tx-mx)*.08;my+=(ty-my)*.08;tick();if(Math.abs(tx-mx)+Math.abs(ty-my)>.002)requestAnimationFrame(ease);else run=false};
 addEventListener('pointermove',e=>{if(scrollY>vh)return;tx=e.clientX/innerWidth-.5;ty=e.clientY/innerHeight-.5;if(!run){run=true;requestAnimationFrame(ease)}},{passive:true})}
-tick();addEventListener('load',tick);
+buildRoute();addEventListener('load',buildRoute);
 }
 </script>
 <script data-goatcounter="https://nhasan.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
