@@ -4,8 +4,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Md. Nakib Hasan, mechanical design engineer</title>
-<meta name="description" content="Portfolio of Md. Nakib Hasan, mechanical design engineer working on robots, drones and carbon fiber composites. Parallax edition.">
+<meta name="description" content="Portfolio of Md. Nakib Hasan, mechanical design engineer working on robots, drones and carbon fiber composites. A scroll-through journey.">
 <meta name="theme-color" content="#060a09">
+<link rel="canonical" href="https://md-nakib-hasan.github.io/parallax/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Md. Nakib Hasan, mechanical design engineer">
+<meta property="og:description" content="A scroll-through journey from a student Mars rover team to ROVs, drones and a carbon fiber lab. Looking for PhD positions in robotics, additive manufacturing, materials and composites.">
+<meta property="og:url" content="https://md-nakib-hasan.github.io/parallax/">
+<meta property="og:image" content="https://md-nakib-hasan.github.io/img/hero.jpg">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700;800;900&family=Inter:wght@400;500;600&display=swap">
@@ -277,11 +284,11 @@ dialog::backdrop{background:rgba(3,6,5,.6);-webkit-backdrop-filter:blur(10px);ba
 /* milestones */
 .miles{position:relative;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:56px 0 0;padding:0;list-style:none}
 .miles li{padding:20px 22px;border-radius:24px}
-.miles li:nth-child(even){transform:translateY(46px)}
+.miles li:nth-child(even){margin-top:46px}.miles li:nth-child(odd){margin-bottom:-46px}
 .miles time{display:inline-block;font:700 13px Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#04130a;background:linear-gradient(180deg,#86efac,#22c55e);padding:5px 11px;border-radius:999px;margin-bottom:10px}
 .miles b{display:block;font:700 18px/1.25 "Inter Tight",sans-serif;margin-bottom:4px}
 .miles span{color:var(--mute);font-size:15px}
-@media(max-width:760px){.miles{grid-template-columns:minmax(0,1fr);gap:12px}.miles li:nth-child(even){transform:none}}
+@media(max-width:760px){.miles{grid-template-columns:minmax(0,1fr);gap:12px}.miles li:nth-child(n){margin:0}}
 .summary{margin-top:44px;padding:26px 28px;border-radius:28px;max-width:860px}
 .summary h3{font-size:22px;margin-bottom:6px}
 .summary .r{color:var(--g);font-weight:600;margin:0 0 10px}
@@ -307,6 +314,20 @@ footer{padding-bottom:110px}
 .ch-next{padding-bottom:40px}
 .stats strong .cnt{display:inline;margin:0;font:inherit;color:inherit;max-width:none}
 #route .trail{opacity:.85}
+
+.hero{height:150vh}
+.cols[data-tiles]{grid-template-columns:repeat(auto-fit,minmax(0,1fr))}
+@media(min-width:861px){.cols[data-tiles]:has(>.col:nth-child(2):last-child){max-width:820px}}
+@media(max-width:860px){
+.feat .num{display:none}
+.chead{display:block}
+.stop{position:absolute;left:calc(-1*var(--pad) + 2px);top:4px;width:22px;height:22px;font-size:0;border-width:2px}
+.stop.reached{box-shadow:0 0 0 5px rgba(94,230,154,.15),0 0 18px rgba(94,230,154,.6)}
+.chead .ghost.yr{display:none}
+.copy .cta .btn{min-height:42px;padding:0 15px;font-size:14px}
+}
+@media(max-width:860px){.chead{padding-left:14px}.stop{left:calc(-1*var(--pad) + 3px);width:18px;height:18px}}
+@media(min-width:861px){#hud{left:auto;right:24px;transform:translateY(140%);width:380px}#hud.on{transform:none}}
 </style>
 </head>
 <body>
@@ -382,8 +403,9 @@ footer{padding-bottom:110px}
 <li class="glass rv"><time>Mar 2022</time><b>Mechanical Section Lead, AUST Mars Rover</b><span>Leading development and supervision for URC 2022, USA. Also winner, AUST Mechanical Project Showcasing.</span></li>
 <li class="glass rv"><time>Jun 2022</time><b>Winner, Kambaii Bangabandhu Robotic Toolkit Design Competition</b><span>Cleanzy, a drain cleaning robot concept for Bangladesh (CRID Robotics Labs, USA). Also 1st Runner-Up, MINDSPARKS’22 project showcasing.</span></li>
 <li class="glass rv"><time>Aug 2022</time><b>Three more podiums</b><span>60% scholarship, ISCEA Ptak Prize; 1st Runner-Up, Innovate (IEOM AUST); 2nd Runner-Up, NACTAR Robotics Olympiad. Co-instructor, Introduction to SOLIDWORKS workshop.</span></li>
-<li class="glass rv"><time>Nov 2022</time><b>General Secretary, AUST Innovation and Design Club</b><span>Through May 2023, after leading the graphics team. Organizer of MINDSPARKS’22 and MECHCELLENCE 1.0.</span></li>
-<li class="glass rv"><time>Nov 2023</time><b>Graduated</b><span>Thesis: Effects of Chemical Treatments on the Tensile Properties of Kenaf Fiber. Also built a rough-terrain rocker-bogie robot that climbed 2–3 ft obstacles.</span></li>
+<li class="glass rv"><time>Nov 2022</time><b>General Secretary, AUST Innovation and Design Club</b><span>Nov 2022 – May 2023, alongside leading the graphics team (Jun 2022 – May 2023). Organizer of MINDSPARKS’22 and MECHCELLENCE 1.0.</span></li>
+<li class="glass rv"><time>Academic project</time><b>Rough-terrain robot</b><span>A rocker-bogie and angular bar-differential rover that climbed 2–3 ft terrain obstacles.</span></li>
+<li class="glass rv"><time>Nov 2023</time><b>Graduated, B.Sc. in Mechanical Engineering</b><span>Thesis: Effects of Chemical Treatments on the Tensile Properties of Kenaf Fiber, investigating how chemical modification alters the surface structure of natural fibers.</span></li>
 </ol>
 </div>
 </section>
@@ -506,7 +528,7 @@ footer{padding-bottom:110px}
 <div class="orb" style="width:50vmax;height:50vmax;left:20%;bottom:-30vmax;background:rgba(22,163,74,.3)" data-speed="-.2"></div>
 <div class="wrap" style="position:relative">
 <p class="eyebrow">Contact</p>
-<h2 class="hello" data-x=".12">Write the next<br><em>chapter.</em></h2>
+<h2 class="hello">Write the next<br><em>chapter.</em></h2>
 <p>I am looking for PhD positions and research collaborations in robotics, additive manufacturing, materials and composites. Email or LinkedIn is the quickest way to reach me.</p>
 <div class="contact">
 <a class="glass" href="mailto:nakibhasan304@gmail.com"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1zm9 7.2L4 7.4V17h16V7.4zM5.2 7 12 11l6.8-4z"/></svg><span><small>Email</small><strong>nakibhasan304@gmail.com</strong></span></a>
@@ -516,7 +538,7 @@ footer{padding-bottom:110px}
 </div>
 </footer>
 
-<div id="hud" aria-live="polite"><div class="n" id="hn">01</div><div class="t"><b id="ht">The foundation</b><span id="hw"></span><div class="pg"><i id="hp"></i></div></div><button type="button" id="hb">Next ↓</button></div>
+<div id="hud"><div class="n" id="hn">01</div><div class="t"><b id="ht">The foundation</b><span id="hw"></span><div class="pg"><i id="hp"></i></div></div><button type="button" id="hb">Next ↓</button></div>
 
 <dialog id="dlg" aria-labelledby="dt">
 <div class="dhead"><div><small id="dc"></small><h3 id="dt"></h3></div><button class="x" id="dx" aria-label="Close">×</button></div>
@@ -584,7 +606,7 @@ return `<article class="feat${r}" aria-labelledby="ft-${id}">
 </div></div></article>`}).join('')});
 
 /* tiles in depth columns */
-document.querySelectorAll('[data-tiles]').forEach(box=>{const ids=box.dataset.tiles.split(','),nc=NARROW?2:3,cols=[...Array(nc)].map(()=>[]);ids.forEach((id,j)=>cols[j%nc].push(id));
+document.querySelectorAll('[data-tiles]').forEach(box=>{const ids=box.dataset.tiles.split(','),nc=Math.min(ids.length,NARROW?2:3),cols=[...Array(nc)].map(()=>[]);ids.forEach((id,j)=>cols[j%nc].push(id));
 const sp=['-.08','.1','-.16'];
 box.innerHTML=cols.filter(c=>c.length).map((c,ci)=>`<div class="col" data-speed="${sp[ci]}">${c.map(id=>{const p=P[id];return `<button class="tile" data-p="${id}" aria-haspopup="dialog"><div class="im"><img src="${img(id,1)}" alt="" loading="lazy"></div><div class="cap"><small>${p.c}</small><h3>${p.t}</h3><p>${p.s}</p></div></button>`}).join('')}</div>`).join('')});
 
@@ -622,26 +644,26 @@ document.querySelectorAll('.rv').forEach(el=>io.observe(el));
 /* ---------- the route: a path drawn through every chapter stop ---------- */
 const J=$('journey'),svg=$('rsvg'),track=$('track'),trail=$('trail'),rover=$('rover');
 const stops=[...document.querySelectorAll('.stop')];
-let total=0,samples=[],stopLen=[];
+let total=0,samples=[],stopLen=[],pts0y=0;
 function buildRoute(){
 const jr=J.getBoundingClientRect(),W=J.clientWidth,H=J.scrollHeight,top=jr.top+scrollY;
 svg.setAttribute('width',W);svg.setAttribute('height',H);
-const pts=[[0,0]];
+const pts=[];
 stops.forEach(s=>{const r=s.getBoundingClientRect();pts.push([r.left+r.width/2-jr.left,r.top+scrollY-top+r.height/2])});
-pts[0][0]=pts[1][0];pts.push([W/2,H]);
-const swing=NARROW?-30:W*.5;
+pts.push([NARROW?pts[pts.length-1][0]:W/2,H]);
+const swing=NARROW?0:W*.5;
 let d=`M${pts[0][0]},${pts[0][1]}`;
 for(let i=1;i<pts.length;i++){const [ax,ay]=pts[i-1],[bx,by]=pts[i],dy=by-ay;
 /* swing out to the right between stops, so the route winds past the work */
 const sx=Math.max(10,Math.min(W-12,Math.max(ax,bx)+swing));
-d+=` C${i===1?ax:sx},${ay+dy*.35} ${i===pts.length-1?bx:sx},${ay+dy*.65} ${bx},${by}`}
+d+=` C${sx},${ay+dy*.35} ${i===pts.length-1?bx:sx},${ay+dy*.65} ${bx},${by}`}
 track.setAttribute('d',d);trail.setAttribute('d',d);
 total=trail.getTotalLength();trail.style.strokeDasharray=total;
 samples=[];for(let l=0;l<=total;l+=12){const p=trail.getPointAtLength(l);samples.push([l,p.y,p.x])}
-stopLen=pts.slice(1,-1).map(([x,y])=>lenAtY(y));
-J._top=top;tick();
+stopLen=pts.slice(0,-1).map(([x,y])=>lenAtY(y));
+J._top=top;pts0y=pts[0][1];tick();
 }
-function lenAtY(y){let lo=0,hi=samples.length-1;if(!hi)return 0;
+function lenAtY(y){let lo=0,hi=samples.length-1;if(!hi||y<=samples[0][1])return 0;
 while(lo<hi){const m=(lo+hi)>>1;if(samples[m][1]<y)lo=m+1;else hi=m}
 return samples[lo][0]}
 
@@ -663,7 +685,7 @@ nav.classList.toggle('solid',y>vh*.6);
 const h=document.documentElement.scrollHeight-vh;bar.style.transform=`scaleX(${h>0?y/h:0})`;
 /* route progress follows a point a bit below the middle of the screen */
 if(total){const ly=y+vh*.6-J._top;const L=Math.max(0,Math.min(total,lenAtY(ly)));
-trail.style.strokeDashoffset=total-L;const p=trail.getPointAtLength(L);rover.style.transform=`translate3d(${p.x}px,${p.y}px,0)`;rover.style.opacity=ly>0&&ly<J.scrollHeight?1:0;
+trail.style.strokeDashoffset=total-L;const p=trail.getPointAtLength(L);rover.style.transform=`translate3d(${p.x}px,${p.y}px,0)`;rover.style.opacity=ly>=pts0y&&ly<J.scrollHeight?1:0;
 stops.forEach((s,i)=>s.classList.toggle('reached',L>=stopLen[i]-2))}
 /* current chapter */
 let c=-1;chaps.forEach((ch,i)=>{if(ch.getBoundingClientRect().top<vh*.6)c=i});
@@ -678,7 +700,7 @@ if(y<hero.offsetHeight){const hh=hero.offsetHeight-vh,p=Math.max(0,Math.min(1,y/
 scene.style.transform=`translate3d(${mx*-12}px,${my*-8}px,0) scale(${1+p*.14})`;
 bn.style.transform=`translate3d(${mx*22}px,${(.04-p*.5)*vh+my*10}px,0) scale(${1-p*.12})`;
 fg.style.transform=`translate3d(${mx*10}px,${my*6}px,0)`;
-tint.style.opacity=(p*.75).toFixed(3);
+tint.style.opacity=(p*.55).toFixed(3);
 copy.style.opacity=Math.max(0,1-p*2.2).toFixed(3);copy.style.transform=`translate3d(0,${-p*80}px,0)`}
 for(const o of S){const r=o.host.getBoundingClientRect();if(r.bottom<-vh*.5||r.top>vh*1.5)continue;
 const d=(r.top+r.height/2)-vh/2;o.el.style.transform=`translate3d(0,${(d*o.s*k).toFixed(1)}px,0)`}
